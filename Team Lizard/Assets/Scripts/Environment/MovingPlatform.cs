@@ -10,8 +10,6 @@ public class MovingPlatform : MonoBehaviour
         Moving
     }
 
-    
-
     [Tooltip("Total movement of object in local space.")]
     [SerializeField]
     private Vector3 m_movementAmount;
