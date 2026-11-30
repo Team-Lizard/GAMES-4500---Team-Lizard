@@ -35,9 +35,11 @@ namespace Interactable
         private int m_index;
         private int m_end;
 
-        void Awake() {
+        void Awake()
+        {
             m_initialPosition = transform.position + m_relativeStartPosition;
         }
+
         public void OnActivate()
         {
             Play(1, m_segments.Count);
@@ -51,6 +53,7 @@ namespace Interactable
                 m_currentTime = 0;
                 transform.position = PointAt(m_index);  
             }
+
             m_end = Mathf.Max(m_end, Mathf.Min(to, m_segments.Count));
         }
 
