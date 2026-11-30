@@ -1,4 +1,3 @@
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -128,16 +127,16 @@ namespace Menus
             {
                 Time.timeScale = m_prevTimeScale;
                 m_playerInput?.ActivateInput();
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
+                UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+                UnityEngine.Cursor.visible = false;
             }
             else
             {
                 m_prevTimeScale = Time.timeScale;
                 Time.timeScale = 0;
                 m_playerInput?.DeactivateInput();
-                Cursor.visible = true;
-                Cursor.lockState = CursorLockMode.None;
+                UnityEngine.Cursor.visible = true;
+                UnityEngine.Cursor.lockState = CursorLockMode.None;
             }
         }
 
