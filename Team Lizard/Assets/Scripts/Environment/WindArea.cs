@@ -17,7 +17,6 @@ public class WindArea : MonoBehaviour, IInteractableTarget
 
         if (m_isActive && firstPersonController != null)
         {
-            Debug.Log("Adding wind velocity.");
             firstPersonController.ChangeWindDisplacement(m_windSpeed);
         }
     }
@@ -28,7 +27,6 @@ public class WindArea : MonoBehaviour, IInteractableTarget
 
         if (m_isActive && firstPersonController != null)
         {
-            Debug.Log("Removing wind velocity.");
             firstPersonController.ChangeWindDisplacement(-m_windSpeed);
         }
     }
