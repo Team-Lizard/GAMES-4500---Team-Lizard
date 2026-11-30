@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Interactable;
 using Unity.Multiplayer.PlayMode;
 using Unity.VisualScripting;
@@ -110,6 +111,7 @@ public class FirstPersonController : MonoBehaviour
 
     // item-specific data
     private MovingPlatform m_currentPlatform;
+    private Vector3 m_windDisplacement;
     private event Action m_interactableAction;
 
     /// <summary>
@@ -199,11 +201,16 @@ public class FirstPersonController : MonoBehaviour
 
         // Inertia comes from player input and friction.
         Vector3 displacement = new Vector3(m_horizontalVelocity.x, m_verticalVelocity, m_horizontalVelocity.z) * Time.deltaTime;
+
+        // Apply platform movement
         if (m_currentPlatform != null)
         {
             displacement += m_currentPlatform.GetTotalDelta();
             m_currentPlatform.ActivatePlatform();
         }
+
+        // Apply wind movement
+        displacement += m_windDisplacement * Time.deltaTime;
 
         bool wasGrounded = IsGrounded;
         m_snappedLastFrame = false;
@@ -481,6 +488,11 @@ public class FirstPersonController : MonoBehaviour
         m_groundFriction = data.m_groundFriction;
     }
 
+    public void ChangeWindDisplacement(Vector3 displacement)
+    {
+        m_windDisplacement += displacement;
+    }
+    
     public void ChangePhysicsConstant(PhysicsConstant physicsConstant, float value)
     {
         switch (physicsConstant)
