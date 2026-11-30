@@ -47,14 +47,17 @@ namespace Interactable
 
         public void Play(int from, int to)
         {
-            if (from - 1 > m_index)
+            bool replay = m_index >= m_end && to <= m_index;
+
+            if (replay || from - 1 > m_index)
             {
                 m_index = from - 1;
                 m_currentTime = 0;
-                transform.position = PointAt(m_index);  
+                transform.position = PointAt(m_index);
             }
 
-            m_end = Mathf.Max(m_end, Mathf.Min(to, m_segments.Count));
+            int end = Mathf.Min(to, m_segments.Count);
+            m_end = replay ? end : Mathf.Max(m_end, end);
         }
 
         private Vector3 PointAt(int index)
