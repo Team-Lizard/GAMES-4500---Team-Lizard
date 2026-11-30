@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
+using Cursor = UnityEngine.Cursor;
 
 namespace Menus
 {
@@ -145,12 +146,16 @@ namespace Menus
             {
                 Time.timeScale = m_prevTimeScale;
                 m_playerInput.ActivateInput();
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
             }
             else
             {
                 m_prevTimeScale = Time.timeScale;
                 Time.timeScale = 0;
                 m_playerInput.DeactivateInput();
+                Cursor.visible = true;
+                Cursor.lockState = CursorLockMode.None;
             }
         }
     }
