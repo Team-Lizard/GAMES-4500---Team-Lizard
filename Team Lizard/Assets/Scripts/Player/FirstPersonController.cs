@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Interactable;
 using Unity.Multiplayer.PlayMode;
 using Unity.VisualScripting;
@@ -6,6 +7,15 @@ using UnityEditor.Build.Pipeline;
 using UnityEngine;
 using UnityEngine.Assemblies;
 using UnityEngine.InputSystem;
+
+public enum PhysicsConstant
+{
+    GRAVITY,
+    GROUND_FRICTION,
+    AIR_FRICTION,
+    GROUND_ACCELERATION,
+    AIR_ACCELERATION
+}
 
 public class FirstPersonController : MonoBehaviour
 {
@@ -67,6 +77,10 @@ public class FirstPersonController : MonoBehaviour
         [Tooltip("Seconds over which gravity ramps from zero to full wall-run gravity after the hang.")]
         private float m_wallRunSlideRampTime = 0.5f;
 
+    [Header("Collisions")]
+        [SerializeField]
+        private float m_headCollisionDistance = 1.55f;
+
     [Header("Wwise Object")]
         [SerializeField]
         private AK.Wwise.Event m_jumpEvent;
@@ -83,6 +97,7 @@ public class FirstPersonController : MonoBehaviour
     private float m_roll;
 
     private CharacterController m_characterController;
+    private ObstacleSensor m_obstacleSensor;
 
     private float m_verticalVelocity;
     private float m_pitch = 0f;
@@ -96,6 +111,7 @@ public class FirstPersonController : MonoBehaviour
 
     // item-specific data
     private MovingPlatform m_currentPlatform;
+    private Vector3 m_windDisplacement;
     private event Action m_interactableAction;
 
     /// <summary>
@@ -124,6 +140,8 @@ public class FirstPersonController : MonoBehaviour
     private void Awake()
     {
         m_characterController = gameObject.GetComponent<CharacterController>();
+        m_obstacleSensor = gameObject.GetComponent<ObstacleSensor>();
+
         m_standHeight = m_characterController.height;
         m_standRadius = m_characterController.radius;
         m_standCameraY = m_cameraTransform.localPosition.y;
@@ -176,14 +194,23 @@ public class FirstPersonController : MonoBehaviour
             m_verticalVelocity = desired.y * Mathf.Sqrt(-1*m_gravity);
             m_jumpEvent.Post(gameObject);
         }
+        if (m_verticalVelocity > 0 && m_obstacleSensor.ObstacleInDir(transform.up, m_headCollisionDistance))
+        {
+            m_verticalVelocity = m_gravity * Time.deltaTime;
+        }
 
         // Inertia comes from player input and friction.
         Vector3 displacement = new Vector3(m_horizontalVelocity.x, m_verticalVelocity, m_horizontalVelocity.z) * Time.deltaTime;
+
+        // Apply platform movement
         if (m_currentPlatform != null)
         {
             displacement += m_currentPlatform.GetTotalDelta();
             m_currentPlatform.ActivatePlatform();
         }
+
+        // Apply wind movement
+        displacement += m_windDisplacement * Time.deltaTime;
 
         bool wasGrounded = IsGrounded;
         m_snappedLastFrame = false;
@@ -234,6 +261,7 @@ public class FirstPersonController : MonoBehaviour
         m_wasWallRunning = isWallRunning;
 
         IsGrounded = m_characterController.isGrounded || m_snappedLastFrame;
+
         if (IsGrounded && m_verticalVelocity < 0)
         {
             // Player needs to be pressed into the ground for isGrounded to work correctly.
@@ -242,8 +270,8 @@ public class FirstPersonController : MonoBehaviour
         else
         {
             // Player is not on ground, accelerate downwards.
-            m_verticalVelocity += gravity * Time.deltaTime;
-
+             m_verticalVelocity += gravity * Time.deltaTime;
+        
             // Player also isn't touching a platform
             m_currentPlatform = null;
         }
@@ -458,6 +486,33 @@ public class FirstPersonController : MonoBehaviour
     {
         m_airFriction = data.m_airFriction;
         m_groundFriction = data.m_groundFriction;
+    }
+
+    public void ChangeWindDisplacement(Vector3 displacement)
+    {
+        m_windDisplacement += displacement;
+    }
+    
+    public void ChangePhysicsConstant(PhysicsConstant physicsConstant, float value)
+    {
+        switch (physicsConstant)
+        {
+            case PhysicsConstant.GRAVITY:
+                m_gravity = value;
+                break;
+            case PhysicsConstant.AIR_FRICTION:
+                m_airFriction = value;
+                break;
+            case PhysicsConstant.GROUND_FRICTION:
+                m_groundFriction = value;
+                break;
+            case PhysicsConstant.AIR_ACCELERATION:
+                m_airAcceleration = value;
+                break;
+            case PhysicsConstant.GROUND_ACCELERATION:
+                m_groundAcceleration = value;
+                break;
+        }
     }
 
 
