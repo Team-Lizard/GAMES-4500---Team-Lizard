@@ -81,10 +81,6 @@ public class FirstPersonController : MonoBehaviour
         [SerializeField]
         private float m_headCollisionDistance = 1.55f;
 
-    [Header("Wwise Object")]
-        [SerializeField]
-        private AK.Wwise.Event m_jumpEvent;
-
     private float m_movementThreshold = 0.0001f;
 
     [Header("Snap Distance")]
@@ -98,6 +94,7 @@ public class FirstPersonController : MonoBehaviour
 
     private CharacterController m_characterController;
     private ObstacleSensor m_obstacleSensor;
+    private AudioManager m_audioManager;
 
     private float m_verticalVelocity;
     private float m_pitch = 0f;
@@ -142,6 +139,7 @@ public class FirstPersonController : MonoBehaviour
     {
         m_characterController = gameObject.GetComponent<CharacterController>();
         m_obstacleSensor = gameObject.GetComponent<ObstacleSensor>();
+        m_audioManager = gameObject.GetComponent<AudioManager>();
 
         m_standHeight = m_characterController.height;
         m_standRadius = m_characterController.radius;
@@ -200,7 +198,7 @@ public class FirstPersonController : MonoBehaviour
         if (desired.y != 0)
         {
             m_verticalVelocity = desired.y * Mathf.Sqrt(-1*m_gravity);
-            m_jumpEvent.Post(gameObject);
+            m_audioManager.PlayJump();
         }
         if (m_verticalVelocity > 0 && m_obstacleSensor.ObstacleInDir(transform.up, m_headCollisionDistance))
         {
