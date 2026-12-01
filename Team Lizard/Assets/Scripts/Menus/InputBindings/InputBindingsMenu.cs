@@ -45,6 +45,11 @@ public class InputBindingsMenu : MonoBehaviour, ISubMenu
         {
             foreach (InputAction action in map.actions)
             {
+                // not adding the binding for look or move right now since they're still not implemented
+                if (action.name.Equals("Move") || action.name.Equals("Look"))
+                {
+                    continue;
+                }
 
                 // making a new BindingUI, updating the information it shows, and displays it
                 TemplateContainer bindingElement = m_bindingUI.Instantiate();
