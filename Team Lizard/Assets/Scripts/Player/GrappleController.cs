@@ -110,6 +110,12 @@ public class GrappleController : MonoBehaviour
     private float m_timer;
     private bool m_attached;
     private readonly Collider[] m_results = new Collider[16];
+    private StaminaManager m_staminaManager;
+
+    private void Awake()
+    {
+        m_staminaManager = GetComponent<StaminaManager>();
+    }
 
     /// <summary>
     /// Called by InputController every frame, before building the movement request. Attempt to grapple.
@@ -118,6 +124,13 @@ public class GrappleController : MonoBehaviour
     /// <param name="deltaTime">The time between frames.</param>
     public void Tick(Vector3 playerPosition, float deltaTime)
     {
+        if (!m_staminaManager.StaminaGrapple.IsEnabled())
+        {
+            m_target = null;
+            Release();
+            return;
+        }
+
         if (!IsGrappling)
         {
             m_target = FindTarget();
@@ -148,7 +161,8 @@ public class GrappleController : MonoBehaviour
     /// <param name="context">Information about the input being passed to the controller.</param>
     public void OnGrapple(InputAction.CallbackContext context)
     {
-        if (context.started && m_target != null)
+        if (context.started && m_target != null
+            && m_staminaManager.CanUseAbility(Ability.GRAPPLE))
         {
             Anchor = m_target.bounds.center;
             RopeLength = Vector3.Distance(transform.position, Anchor);
