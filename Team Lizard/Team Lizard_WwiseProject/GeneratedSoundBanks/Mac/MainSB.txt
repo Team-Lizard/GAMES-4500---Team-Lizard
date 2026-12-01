@@ -1,13 +1,25 @@
 Event	ID	Name			Wwise Object Path	Notes
+	98494370	Play_jumpscare_1			\Default Work Unit\Play_jumpscare_1	
+	1633205429	Play_pink_noise_1			\Default Work Unit\Play_pink_noise_1	
 	2323405115	Play_Landing			\Default Work Unit\Landing\Play_Landing	
 	2600469463	Play_steps			\Default Work Unit\Play_steps	
+	3366315710	Play_Robot_Steps			\Default Work Unit\Play_Robot_Steps	
+	3689126666	Play_Jump			\Default Work Unit\Play_Jump	
 	3874450860	Play_Synth_practice_1			\Default Work Unit\Play_Synth_practice_1	
 	3874450863	Play_Synth_practice_2			\Default Work Unit\Play_Synth_practice_2	
 
 In Memory Audio	ID	Name	Audio source file		Wwise Object Path	Notes	Data Size
-	274940980	Steps2	.cache\52\{52072137-7B25-C395-29C3-BB8DB573FF43}.wem		\Containers\Default Work Unit\Landing Sound\Steps2		43144
+	94548531	Step Spaceship 2	.cache\8A\{8A982C6F-4E28-5792-B6E3-3134A3A6DD49}.wem		\Containers\Default Work Unit\Landing Sound\Step Spaceship 2		2452784
+	119661574	Step Spaceship 2	.cache\CF\{CF7AFC47-79F3-06E2-770F-F3207C025134}.wem		\Containers\Default Work Unit\steps\Step Spaceship 2		73836
+	249031964	jumpscare 1	.cache\4D\{4D8F2747-B9D3-E3F4-45FB-1A861ADB22FB}.wem		\Containers\Default Work Unit\jumpscare 1		2786076
+	308392886	pink noise 1	.cache\8D\{8D3B9B6E-31D3-EFD4-E51C-3DC673EED88B}.wem		\Containers\Default Work Unit\pink noise 1		819932
 	375308905	Synth practice-2	.cache\25\{25E12934-2E7A-DE8D-AF2B-C2560DF6EE02}.wem		\Containers\Default Work Unit\Synth practice-2		617544
-	375769755	Steps1	.cache\FA\{FACF3EBE-7E8D-6549-FEFD-BDD8221AEDA1}.wem		\Containers\Default Work Unit\steps\Steps1		58656
+	479873862	Jump	.cache\E8\{E8536154-ECAA-AF07-6FC7-C54EA9CBA473}.wem		\Containers\Default Work Unit\Jump		272888
+	525043355	Step Spaceship 1	.cache\38\{38DD9CF1-0A5B-E831-B49C-AA28430DC81E}.wem		\Containers\Default Work Unit\Landing Sound\Step Spaceship 1		2452784
+	571160839	Steps Spaceship	.cache\BE\{BEAE5813-A617-1998-FC79-E59E8BD0DF8E}.wem		\Containers\Default Work Unit\steps\Steps Spaceship		98404
 	584248227	Synth practice-1	.cache\92\{9201488C-0EA3-ABCB-73F4-A78C5F2453F2}.wem		\Containers\Default Work Unit\Synth practice-1		721008
-	858705555	Steps3	.cache\DC\{DCD64649-83B7-555F-5675-59BE62CB2689}.wem		\Containers\Default Work Unit\steps\Steps3		37272
+	617905643	Step Spaceship 1	.cache\E5\{E540E5DD-9A84-9E0B-6AC2-F7F9C2D43FB1}.wem		\Containers\Default Work Unit\steps\Step Spaceship 1		73840
+	670931721	Robot Step 1	.cache\AB\{AB5C6BA4-E1A5-7B07-7E6C-3A8ACB20B975}.wem		\Containers\Default Work Unit\Robot Steps\Robot Step 1		506444
+	868706948	Robot Step 2	.cache\C9\{C964354B-EA87-4956-64A4-6D417069AC5B}.wem		\Containers\Default Work Unit\Robot Steps\Robot Step 2		551396
+	932940939	Step Spaceship 3	.cache\8A\{8AB6B09E-7300-8322-D0C7-60BCA39236A7}.wem		\Containers\Default Work Unit\steps\Step Spaceship 3		80848
 
