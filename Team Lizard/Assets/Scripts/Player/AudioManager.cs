@@ -3,22 +3,39 @@ using UnityEngine;
 public class AudioManager : MonoBehaviour
 {
     [Tooltip("Player footstep sound")]
-    public AK.Wwise.Event m_playerFootstep;
+    public AK.Wwise.Event m_playerFootstepEvent;
 
     [Tooltip("Robot's footstep sound")]
-    public AK.Wwise.Event m_robotFootstep;
+    public AK.Wwise.Event m_robotFootstepEvent;
 
-    [SerializeField]
+    [Tooltip("")]
     private AK.Wwise.Event m_jumpEvent;
+
+    [Tooltip("Landing sound")]
+    public AK.Wwise.Event m_landingEvent;
+
+    [Tooltip("Wallrunning footstep sound")]
+    public AK.Wwise.Event m_wallRunFootstepEvent;
+
+    [Tooltip("Sliding sound")]
+    public AK.Wwise.Event m_slidingEvent;
+
+    [Tooltip("Pink Noise")]
+    public AK.Wwise.Event m_pinkNoise;
+
+    private void Awake()
+    {
+        m_pinkNoise.Post(gameObject);
+    }
 
     public void PlayPlayerFootstep()
     {
-        m_playerFootstep.Post(gameObject);
+        m_playerFootstepEvent.Post(gameObject);
     }
 
     public void PlayRobotFootstep()
     {
-        m_robotFootstep.Post(gameObject);
+        m_robotFootstepEvent.Post(gameObject);
     }
 
     public void PlayJump()
