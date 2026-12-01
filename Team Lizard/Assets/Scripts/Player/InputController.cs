@@ -7,6 +7,7 @@ using UnityEditor.Build.Pipeline;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
+using static UnityEngine.ProBuilder.AutoUnwrapSettings;
 
 [Serializable]
 public struct MovementRequest
@@ -17,18 +18,19 @@ public struct MovementRequest
     public bool IsWallRunning;
     public float ParkourRoll;
     public float ParkourRollLerp;
+    public GrappleState Grapple;
     public Vector3 WallNormal;
     public bool IsInteracting;
 }
 
-public enum Ability
+[Serializable]
+public struct GrappleState
 {
-    RUN,
-    JUMP,
-    DOUBLE_JUMP,
-    WALL_JUMP,
-    WALL_RUN,
-    SLIDE
+    public bool IsActive;
+    public Vector3 Anchor;
+    public float RopeLength;
+    public float ReelSpeed;
+    public float ReelAcceleration;
 }
 
 public class InputController : MonoBehaviour
@@ -87,9 +89,14 @@ public class InputController : MonoBehaviour
         [SerializeField]
         [Tooltip("How fast slide decays.")]
         private float m_slideDecay = 1.8f;
+
         [SerializeField]
         [Tooltip("How much player input can steer an auto slide, as a percentage. If 1, player can do what they want on auto slide surface. If 0, they are forced in that direction.")]
         private float m_autoSlideSteering = 0.3f;
+
+        [SerializeField]
+        [Tooltip("Speed multiplier while crouch walking.")]
+        private float m_crouchMultiplier = 0.5f;
 
     [Header("Wall Running")]
         [SerializeField]
@@ -112,34 +119,9 @@ public class InputController : MonoBehaviour
         [Tooltip("Time after a wall jump before the player can latch onto a wall again.")]
         private float m_wallJumpLockoutTime = 0.25f;
 
-    [Header("Stamina")]
-        [SerializeField]
-        [Tooltip("How much stamina should be spent to run.")]
-        private StaminaSetting m_staminaRun;
-
-        [SerializeField]
-        [Tooltip("How much stamina should be spent to jump regularly.")]
-        private StaminaSetting m_staminaJump;
-
-        [SerializeField]
-        [Tooltip("How much stamina should be spent to double jump.")]
-        private StaminaSetting m_staminaDoubleJump;
-
-        [SerializeField]
-        [Tooltip("How much stamina should be spent to jump off of a wall.")]
-        private StaminaSetting m_staminaWallJump;
-
-        [SerializeField]
-        [Tooltip("How much stamina should be spent to wall run.")]
-        private StaminaSetting m_staminaWallRun;
-
-        [SerializeField]
-        [Tooltip("How much stamina should be spent to slide.")]
-        private StaminaSetting m_staminaSlide;
-
         [SerializeField]
         [Tooltip("Force to keep players to curved walls.")]
-        private float m_wallStickSpeed = 2f;
+        public float m_wallStickSpeed = 2f;
 
     private float m_wallGraceTimer;
     private float m_wallLockoutTimer;
@@ -161,7 +143,9 @@ public class InputController : MonoBehaviour
     private float m_coyoteTimer;
 
     private FirstPersonController m_firstPersonController;
+    private GrappleController m_grappleController;
     private ParkourManager m_parkourManager;
+    private StaminaManager m_staminaManager;
 
     private MovementRequest m_movementRequest;
 
@@ -169,6 +153,8 @@ public class InputController : MonoBehaviour
     {
         m_firstPersonController = gameObject.GetComponent<FirstPersonController>();
         m_parkourManager = gameObject.GetComponent<ParkourManager>();
+        m_staminaManager = gameObject.GetComponent<StaminaManager>();
+        m_grappleController = gameObject.GetComponent<GrappleController>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -266,8 +252,11 @@ public class InputController : MonoBehaviour
         // Take the movement of the mouse and scale it by the look sensitivity. We'll calculate rotations additively, so we just need to know how far the mouse moved.
         m_movementRequest.LookDelta = new Vector2(m_lookInput.x, m_lookInput.y) * m_lookSensitivity;
 
-        // Ask player controller to apply the movement the player wants.
-        m_firstPersonController.ApplyMovement(m_movementRequest);
+        m_grappleController.Tick(transform.position, Time.deltaTime);
+        m_movementRequest.Grapple = m_grappleController.State;
+
+    // Ask player controller to apply the movement the player wants.
+    m_firstPersonController.ApplyMovement(m_movementRequest);
     }
 
     /// <summary>
@@ -286,7 +275,7 @@ public class InputController : MonoBehaviour
         if (canWallRun)
         {
             WallHitInfo wall = m_parkourManager.CheckWall(m_wallNormal);
-            if (wall.HitWall && Stamina.Instance().TrySpendStamina(m_staminaWallRun.GetCost()))
+            if (wall.HitWall && m_staminaManager.CanUseAbility(Ability.WALL_RUN))
             {
                 m_wallGraceTimer = m_wallRunGraceTime;
                 m_wallNormal = wall.Normal;
@@ -346,7 +335,7 @@ public class InputController : MonoBehaviour
         m_currentSlideMultiplier = Mathf.Clamp(m_currentSlideMultiplier, m_minimumSlideMultiplier, m_maximumSlideMultiplier);
 
         // Slide if we have the stamina, otherwise move at crawling speed.
-        return (skipStaminaCost || Stamina.Instance().TrySpendStamina(m_staminaSlide.GetCost()))
+        return (skipStaminaCost || m_staminaManager.CanUseAbility(Ability.SLIDE))
                 ? moveSpeed * m_currentSlideMultiplier
                 : moveSpeed * m_minimumSlideMultiplier;
     }
@@ -373,6 +362,12 @@ public class InputController : MonoBehaviour
 
         if (m_isJumping)
         {
+            if (m_grappleController.IsGrappling)
+            {
+                m_grappleController.Release();
+                m_extraJumps = m_maxExtraJumps;
+                return HandleJump(m_jumpHeight);
+            }
 
             if (m_isWallRunning)
             {
@@ -384,18 +379,18 @@ public class InputController : MonoBehaviour
                 m_wallGraceTimer = 0f;
                 m_wallLockoutTimer = m_wallJumpLockoutTime;
 
-                if (Stamina.Instance().TrySpendStamina(m_staminaWallJump.GetCost()))
+                if (m_staminaManager.CanUseAbility(Ability.WALL_JUMP))
                 {
                     return HandleJump(m_wallJumpHeight);
                 }
 
             }
-            else if ((m_firstPersonController.IsGrounded || m_coyoteTimer > 0f) && Stamina.Instance().TrySpendStamina(m_staminaJump.GetCost()))
+            else if ((m_firstPersonController.IsGrounded || m_coyoteTimer > 0f) && m_staminaManager.CanUseAbility(Ability.JUMP))
             {
                 verticalVelocity = HandleJump(m_jumpHeight);
             }
             // Don't allow double jump unless we have the stamina.
-            else if (m_extraJumps > 0 && Stamina.Instance().TrySpendStamina(m_staminaDoubleJump.GetCost()))
+            else if (m_extraJumps > 0 && m_staminaManager.CanUseAbility(Ability.DOUBLE_JUMP))
             {
                 verticalVelocity = HandleJump(m_extraJumpHeight);
                 m_extraJumps--;
@@ -441,7 +436,13 @@ public class InputController : MonoBehaviour
 
         // Make sure diagonal movement isn't faster than unidirectional movement.
         move = Vector3.ClampMagnitude(move, 1f);
-        if (m_isSlideToggled || autoSlide)
+
+        bool onSlope = m_firstPersonController.IsGrounded
+                       && Vector3.Angle(m_firstPersonController.GroundNormal, Vector3.up) > 5f;
+        bool isRunning = m_isSprintToggled && m_moveInput.y > 0f;
+        bool canSlide = move.sqrMagnitude > 0f && (onSlope || isRunning);
+
+        if ((m_isSlideToggled && canSlide) || autoSlide)
         {
             m_movementRequest.IsSliding = true;
 
@@ -465,14 +466,21 @@ public class InputController : MonoBehaviour
         }
         else
         {
-            m_movementRequest.IsSliding = false;
+            m_currentSlideMultiplier = m_slideMultiplier;
+            m_movementRequest.IsSliding = m_isSlideToggled;
+
+            if (m_isSlideToggled)
+            {
+                return move * (m_moveSpeed * m_crouchMultiplier);
+            }
+
             float forwardAmount = Vector3.Dot(move, transform.forward);
 
             // We should only apply a sprint boost to forward momentum.
             if (forwardAmount > 0)
             {
                 // Turn off sprinting if we don't have the stamina to sprint.
-                if (m_isSprintToggled && !Stamina.Instance().TrySpendStamina(m_staminaRun.GetCost())) {
+                if (m_isSprintToggled && !m_staminaManager.CanUseAbility(Ability.RUN)) {
                     Debug.Log("Sprint turned off because stamina was too low.");
                     m_isSprintToggled = false;
                 }
@@ -489,31 +497,6 @@ public class InputController : MonoBehaviour
             {
                 return move * m_moveSpeed;
             }
-        }
-    }
-
-    public void ActivateAbility(Ability ability)
-    {
-        switch (ability)
-        {
-            case Ability.RUN:
-                m_staminaRun.Enable();
-                break;
-            case Ability.JUMP:
-                m_staminaJump.Enable();
-                break;
-            case Ability.DOUBLE_JUMP:
-                m_staminaDoubleJump.Enable();
-                break;
-            case Ability.WALL_JUMP:
-                m_staminaWallJump.Enable();
-                break;
-            case Ability.WALL_RUN:
-                m_staminaWallRun.Enable();
-                break;
-            case Ability.SLIDE:
-                m_staminaSlide.Enable();
-                break;
         }
     }
 

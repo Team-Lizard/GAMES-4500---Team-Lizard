@@ -14,11 +14,27 @@ public class StaminaSetting
     private bool m_isEnabled = false;
 
     /// <summary>
+    /// Returns true if the ability is enabled, false otherwise.
+    /// </summary>
+    public bool IsEnabled()
+    {
+        return m_isEnabled || m_isEnabledOnStart;
+    }
+
+    /// <summary>
     /// Makes this ability accessible.
     /// </summary>
     public void Enable()
     {
         m_isEnabled = true;
+    }
+
+    /// <summary>
+    /// Makes this ability accessible.
+    /// </summary>
+    public void SetStaminaCost(float value)
+    {
+        m_cost = value;
     }
 
     /// <summary>
