@@ -7,7 +7,8 @@ public enum Ability
     DOUBLE_JUMP,
     WALL_JUMP,
     WALL_RUN,
-    SLIDE
+    SLIDE,
+    GRAPPLE
 }
 
 public class StaminaManager : MonoBehaviour
@@ -36,6 +37,9 @@ public class StaminaManager : MonoBehaviour
         [SerializeField]
         [Tooltip("How much stamina should be spent to slide.")]
         public StaminaSetting StaminaSlide;
+        [SerializeField]
+        [Tooltip("How much stamina should be spent to grapple.")]
+        public StaminaSetting StaminaGrapple;
 
     public void ActivateAbility(Ability ability)
     {
@@ -58,6 +62,9 @@ public class StaminaManager : MonoBehaviour
                 break;
             case Ability.SLIDE:
                 StaminaSlide.Enable();
+                break;
+            case Ability.GRAPPLE:
+                StaminaGrapple.Enable();
                 break;
         }
     }
@@ -84,6 +91,9 @@ public class StaminaManager : MonoBehaviour
             case Ability.SLIDE:
                 StaminaSlide.SetStaminaCost(value);
                 break;
+            case Ability.GRAPPLE:
+                StaminaGrapple.SetStaminaCost(value);
+                break;
         }
     }
 
@@ -103,7 +113,8 @@ public class StaminaManager : MonoBehaviour
                 return Stamina.Instance().TrySpendStamina(StaminaWallRun.GetCost());
             case Ability.SLIDE:
                 return Stamina.Instance().TrySpendStamina(StaminaSlide.GetCost());
-
+            case Ability.GRAPPLE:
+                return Stamina.Instance().TrySpendStamina(StaminaGrapple.GetCost());
             default:
                 return false;
         }

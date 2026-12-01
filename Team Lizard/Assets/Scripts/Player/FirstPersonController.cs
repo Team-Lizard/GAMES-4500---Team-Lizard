@@ -107,6 +107,7 @@ public class FirstPersonController : MonoBehaviour
     private float m_standRadius;
     private Vector3 m_standCenter;
     private bool m_isCrouched = false;
+    private bool m_isGrappling = false;
     private bool m_snappedLastFrame;
 
     // item-specific data
@@ -186,6 +187,13 @@ public class FirstPersonController : MonoBehaviour
         else
         {
             UpdateHorizontalVelocity(target);
+        }
+
+        m_isGrappling = request.Grapple.IsActive;
+
+        if (m_isGrappling)
+        {
+            ApplyGrapple(request);
         }
 
         // If player wants to jump, override vertical velocity.
@@ -285,8 +293,8 @@ public class FirstPersonController : MonoBehaviour
     {
         bool hasInput = target.sqrMagnitude > m_movementThreshold;
         float dt = Time.deltaTime;
-
-        if (IsGrounded)
+        
+        if (IsGrounded && !m_isGrappling)
         {
             float rate = hasInput ? m_groundAcceleration : m_groundFriction;
             m_horizontalVelocity = Vector3.MoveTowards(m_horizontalVelocity, target, rate * dt);
@@ -300,7 +308,7 @@ public class FirstPersonController : MonoBehaviour
             m_horizontalVelocity += target.normalized * (m_airAcceleration * dt);
             m_horizontalVelocity = Vector3.ClampMagnitude(m_horizontalVelocity, speedCap);
         }
-        else
+        else if (!m_isGrappling)
         {
             // This is separate because we don't need to clamp our velocity as we move towards zero.
             m_horizontalVelocity = Vector3.MoveTowards(m_horizontalVelocity, Vector3.zero, m_airFriction * dt);
@@ -368,7 +376,8 @@ public class FirstPersonController : MonoBehaviour
         float snap = m_snapDistance + new Vector2(m_horizontalVelocity.x, m_horizontalVelocity.z).magnitude * Time.deltaTime;
 
         if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, half + snap)
-            && Vector3.Angle(hit.normal, Vector3.up) <= m_characterController.slopeLimit)
+            && Vector3.Angle(hit.normal, Vector3.up) <= m_characterController.slopeLimit
+            && !m_isGrappling)
         {
             m_characterController.Move(Vector3.down * (hit.distance - half));
             m_verticalVelocity = -2f;
@@ -377,6 +386,44 @@ public class FirstPersonController : MonoBehaviour
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// Shoots the grappling hook.
+    /// </summary>
+    /// <param name="request">Request with grappling information.</param>
+    private void ApplyGrapple(MovementRequest request)
+    {
+        Vector3 center = transform.position + m_characterController.center;
+        Vector3 toAnchor = request.Grapple.Anchor - transform.position;
+        float distance = toAnchor.magnitude;
+
+        if (distance < 0.01f)
+        {
+            return;
+        }
+
+        Vector3 direction = toAnchor / distance;
+        Vector3 velocity = new Vector3(m_horizontalVelocity.x, m_verticalVelocity, m_horizontalVelocity.z);
+        float radial = Vector3.Dot(velocity, direction);
+
+        if (distance >= request.Grapple.RopeLength - 0.05f)
+        {
+            if (radial < 0f)
+            {
+                velocity -= direction * radial;
+                radial = 0f;
+            }
+
+            if (radial < request.Grapple.ReelSpeed)
+            {
+                velocity += direction * Mathf.Min(request.Grapple.ReelAcceleration * Time.deltaTime, request.Grapple.ReelSpeed - radial);
+            }
+        }
+
+        velocity = Vector3.ClampMagnitude(velocity, request.Grapple.ReelSpeed);
+        m_horizontalVelocity = new Vector3(velocity.x, 0f, velocity.z);
+        m_verticalVelocity = velocity.y;
     }
 
     /// <summary>

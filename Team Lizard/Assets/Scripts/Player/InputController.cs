@@ -7,6 +7,7 @@ using UnityEditor.Build.Pipeline;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
+using static UnityEngine.ProBuilder.AutoUnwrapSettings;
 
 [Serializable]
 public struct MovementRequest
@@ -17,8 +18,19 @@ public struct MovementRequest
     public bool IsWallRunning;
     public float ParkourRoll;
     public float ParkourRollLerp;
+    public GrappleState Grapple;
     public Vector3 WallNormal;
     public bool IsInteracting;
+}
+
+[Serializable]
+public struct GrappleState
+{
+    public bool IsActive;
+    public Vector3 Anchor;
+    public float RopeLength;
+    public float ReelSpeed;
+    public float ReelAcceleration;
 }
 
 public class InputController : MonoBehaviour
@@ -126,6 +138,7 @@ public class InputController : MonoBehaviour
     private float m_coyoteTimer;
 
     private FirstPersonController m_firstPersonController;
+    private GrappleController m_grappleController;
     private ParkourManager m_parkourManager;
     private StaminaManager m_staminaManager;
 
@@ -136,6 +149,7 @@ public class InputController : MonoBehaviour
         m_firstPersonController = gameObject.GetComponent<FirstPersonController>();
         m_parkourManager = gameObject.GetComponent<ParkourManager>();
         m_staminaManager = gameObject.GetComponent<StaminaManager>();
+        m_grappleController = gameObject.GetComponent<GrappleController>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -233,8 +247,11 @@ public class InputController : MonoBehaviour
         // Take the movement of the mouse and scale it by the look sensitivity. We'll calculate rotations additively, so we just need to know how far the mouse moved.
         m_movementRequest.LookDelta = new Vector2(m_lookInput.x, m_lookInput.y) * m_lookSensitivity;
 
-        // Ask player controller to apply the movement the player wants.
-        m_firstPersonController.ApplyMovement(m_movementRequest);
+        m_grappleController.Tick(transform.position, Time.deltaTime);
+        m_movementRequest.Grapple = m_grappleController.State;
+
+    // Ask player controller to apply the movement the player wants.
+    m_firstPersonController.ApplyMovement(m_movementRequest);
     }
 
     /// <summary>
@@ -340,6 +357,12 @@ public class InputController : MonoBehaviour
 
         if (m_isJumping)
         {
+            if (m_grappleController.IsGrappling)
+            {
+                m_grappleController.Release();
+                m_extraJumps = m_maxExtraJumps;
+                return HandleJump(m_jumpHeight);
+            }
 
             if (m_isWallRunning)
             {
