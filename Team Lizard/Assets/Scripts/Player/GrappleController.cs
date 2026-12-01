@@ -152,6 +152,12 @@ public class GrappleController : MonoBehaviour
             return;
         }
 
+        if (!m_staminaManager.CanUseAbility(Ability.GRAPPLE))
+        {
+            Release();
+            return;
+        }
+
         RopeLength = Mathf.Min(RopeLength, distance) - m_reelSpeed * deltaTime;
     }
 
@@ -161,8 +167,7 @@ public class GrappleController : MonoBehaviour
     /// <param name="context">Information about the input being passed to the controller.</param>
     public void OnGrapple(InputAction.CallbackContext context)
     {
-        if (context.started && m_target != null
-            && m_staminaManager.CanUseAbility(Ability.GRAPPLE))
+        if (context.started && m_target != null)
         {
             Anchor = m_target.bounds.center;
             RopeLength = Vector3.Distance(transform.position, Anchor);
