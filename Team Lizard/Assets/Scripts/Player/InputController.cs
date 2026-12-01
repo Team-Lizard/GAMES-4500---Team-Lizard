@@ -261,11 +261,14 @@ public class InputController : MonoBehaviour
     {
         m_wallLockoutTimer -= Time.deltaTime;
 
+        if (m_isWallRunning && Vector3.Dot(transform.forward, m_wallNormal) > 0.9f)
+        {
+            m_wallLockoutTimer = m_wallJumpLockoutTime;
+        }
+
         bool canWallRun = !m_firstPersonController.IsGrounded
                           && m_moveInput.y >= m_wallRunMinForwardInput
                           && m_wallLockoutTimer <= 0f;
-
-
 
         if (canWallRun)
         {
@@ -413,8 +416,14 @@ public class InputController : MonoBehaviour
         if (m_isWallRunning)
         {
             Vector3 along = Vector3.Cross(m_wallNormal, Vector3.up);
-            // Pick direction from where the player faced on latch, then stay consistent along the curve.
-            Vector3 reference = m_wallRunAlong != Vector3.zero ? m_wallRunAlong : transform.forward;
+
+            // Follow where the player looks. If facing almost straight at or away
+            // from the wall, keep the previous direction to prevent flickering.
+            bool clearlyAlong = Mathf.Abs(Vector3.Dot(transform.forward, along)) > 0.3f;
+            Vector3 reference = clearlyAlong || m_wallRunAlong == Vector3.zero
+                ? transform.forward
+                : m_wallRunAlong;
+
             if (Vector3.Dot(along, reference) < 0f)
             {
                 along = -along;
