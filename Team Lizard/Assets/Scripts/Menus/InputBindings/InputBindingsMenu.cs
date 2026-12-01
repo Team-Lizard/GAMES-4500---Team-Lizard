@@ -45,12 +45,17 @@ public class InputBindingsMenu : MonoBehaviour, ISubMenu
         {
             foreach (InputAction action in map.actions)
             {
+                // not adding the binding for look or move right now since they're still not implemented
+                if (action.name.Equals("Move") || action.name.Equals("Look"))
+                {
+                    continue;
+                }
 
                 // making a new BindingUI, updating the information it shows, and displays it
                 TemplateContainer bindingElement = m_bindingUI.Instantiate();
 
                 bindingElement.name = action.name;
-                bindingElement.Q<Label>().text = action.name;
+                UpdateBindingText();
 
                 Button button = bindingElement.Q<Button>();
                 button.clicked += Onclicked;
@@ -70,8 +75,27 @@ public class InputBindingsMenu : MonoBehaviour, ISubMenu
                             action.Enable();
                             button.text = "Rebind";
                             SyncBindings();
+
+                            UpdateBindingText();
                         })
                         .Start();
+                }
+
+                // updates the text of the given binding to show the currently bound input
+                // using and internal function like this means that we don't need to worry about
+                // parameters
+                void UpdateBindingText()
+                {
+                    string bindingText = action.name + " (";
+                    foreach (InputControl b in action.controls)
+                    {
+                        bindingText += b.displayName;
+                    }
+
+                    bindingText += ")";
+
+                    bindingElement.Q<Label>().text = bindingText;
+
                 }
 
                 list.Add(bindingElement);
