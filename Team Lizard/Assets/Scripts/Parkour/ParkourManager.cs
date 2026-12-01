@@ -11,6 +11,9 @@ public struct ParkourState
     public Vector3 StartingPosition;
     public Vector3 EndingPosition;
     public float ObstacleHeight;
+    public StaminaSetting Stamina;
+    public float RollAmount;
+    public float RollLerp;
 }
 
 public class ParkourManager : MonoBehaviour
@@ -38,7 +41,7 @@ public class ParkourManager : MonoBehaviour
             StartingPosition = transform.position
         };
 
-        HitInfo hitInfo = m_obstacleSensor.DetectObstacle();
+        HitInfo hitInfo = m_obstacleSensor.DetectObstacle(transform.forward, 0);
 
         if (hitInfo.HitObstacle)
         {
@@ -53,6 +56,10 @@ public class ParkourManager : MonoBehaviour
 
                     // We want to end up on other side of the object. This code could be adjusted if we want different behavior.
                     parkourState.EndingPosition = parkourState.StartingPosition + action.HorizontalDistance * hitInfo.ForwardDirection;
+
+                    parkourState.Stamina = action.Stamina;
+                    parkourState.RollAmount = action.RollAmount;
+                    parkourState.RollLerp = action.RollLerp;
                 }
             }
         }
@@ -63,8 +70,16 @@ public class ParkourManager : MonoBehaviour
     /// <summary>
     /// Checks for a wall-runnable surface to either side of the player.
     /// </summary>
-    public WallHitInfo CheckWall()
+    public WallHitInfo CheckWall(Vector3 lastNormal)
     {
-        return m_obstacleSensor.DetectWall(transform.right);
+        return m_obstacleSensor.DetectWall(transform.right, transform.forward, lastNormal);
+    }
+
+    /// <summary>
+    /// Checks for an auto-slide surface underneath the player.
+    /// </summary>
+    public bool CheckAutoSlideSurface()
+    {
+        return m_obstacleSensor.DetectAutoSlideSurface();
     }
 }

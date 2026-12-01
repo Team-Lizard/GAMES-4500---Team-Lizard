@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Specialized;
 using System.Net.Http.Headers;
+using Interactable;
 using Unity.VisualScripting;
 using UnityEditor.Build.Pipeline;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder;
+using static UnityEngine.ProBuilder.AutoUnwrapSettings;
 
 [Serializable]
 public struct MovementRequest
@@ -14,8 +16,21 @@ public struct MovementRequest
     public Vector2 LookDelta;
     public bool IsSliding;
     public bool IsWallRunning;
+    public float ParkourRoll;
+    public float ParkourRollLerp;
+    public GrappleState Grapple;
     public Vector3 WallNormal;
     public bool IsInteracting;
+}
+
+[Serializable]
+public struct GrappleState
+{
+    public bool IsActive;
+    public Vector3 Anchor;
+    public float RopeLength;
+    public float ReelSpeed;
+    public float ReelAcceleration;
 }
 
 public class InputController : MonoBehaviour
@@ -75,6 +90,14 @@ public class InputController : MonoBehaviour
         [Tooltip("How fast slide decays.")]
         private float m_slideDecay = 1.8f;
 
+        [SerializeField]
+        [Tooltip("How much player input can steer an auto slide, as a percentage. If 1, player can do what they want on auto slide surface. If 0, they are forced in that direction.")]
+        private float m_autoSlideSteering = 0.3f;
+
+        [SerializeField]
+        [Tooltip("Speed multiplier while crouch walking.")]
+        private float m_crouchMultiplier = 0.5f;
+
     [Header("Wall Running")]
         [SerializeField]
         [Tooltip("Speed multiplier applied while wall running.")]
@@ -96,14 +119,22 @@ public class InputController : MonoBehaviour
         [Tooltip("Time after a wall jump before the player can latch onto a wall again.")]
         private float m_wallJumpLockoutTime = 0.25f;
 
+        [SerializeField]
+        [Tooltip("Force to keep players to curved walls.")]
+        public float m_wallStickSpeed = 2f;
+
     private float m_wallGraceTimer;
     private float m_wallLockoutTimer;
     private bool m_isWallRunning;
     private Vector3 m_wallNormal;
     private Vector3 m_wallJumpVelocity;
+    private Vector3 m_wallRunAlong;
+    private bool m_sprintUsesToggle;
+    private bool m_slideUsesToggle;
     private bool m_isSprintToggled;
     private bool m_isSlideToggled;
     private bool m_isJumping;
+    private bool m_wasAutoSliding;
     private int m_extraJumps;
     private Vector2 m_moveInput;
     private Vector2 m_lookInput;
@@ -112,7 +143,9 @@ public class InputController : MonoBehaviour
     private float m_coyoteTimer;
 
     private FirstPersonController m_firstPersonController;
+    private GrappleController m_grappleController;
     private ParkourManager m_parkourManager;
+    private StaminaManager m_staminaManager;
 
     private MovementRequest m_movementRequest;
 
@@ -120,6 +153,8 @@ public class InputController : MonoBehaviour
     {
         m_firstPersonController = gameObject.GetComponent<FirstPersonController>();
         m_parkourManager = gameObject.GetComponent<ParkourManager>();
+        m_staminaManager = gameObject.GetComponent<StaminaManager>();
+        m_grappleController = gameObject.GetComponent<GrappleController>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -128,6 +163,9 @@ public class InputController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         m_extraJumps = m_maxExtraJumps;
         m_currentSlideMultiplier = m_slideMultiplier;
+
+        m_sprintUsesToggle = PlayerPrefs.GetInt("SprintToggle") != 0;
+        m_slideUsesToggle = PlayerPrefs.GetInt("SlideToggle") != 0;
     }
 
     // Update is called once per frame
@@ -156,6 +194,7 @@ public class InputController : MonoBehaviour
             if (m_parkourState.AnimationTime > m_parkourState.AnimationLength)
             {
                 m_parkourState.CurrentAction = null;
+                m_movementRequest.ParkourRoll = 0.0f;
             }
 
             // Clear wall running and sliding variables if a parkour action is taken.
@@ -181,8 +220,21 @@ public class InputController : MonoBehaviour
                 m_parkourState = m_parkourManager.CheckParkourAction();
                 if (m_parkourState.CurrentAction != null)
                 {
-                    m_isJumping = false;
-                    return;
+                    // Remove current parkour action if we don't have the stamina.
+                    // Player will default to jumping if we don't have the stamina for an action.
+                    if (!Stamina.Instance().TrySpendStamina(m_parkourState.Stamina.GetCost()))
+                    {
+                        m_parkourState.CurrentAction = null;
+                    }
+                    // Don't let player jump if we're going to do a parkour action.
+                    else
+                    {
+                        m_movementRequest.ParkourRoll = m_parkourState.RollAmount;
+                        m_movementRequest.ParkourRollLerp = m_parkourState.RollLerp;
+                        m_isJumping = false;
+                        return;
+                    }
+
                 }
             }
 
@@ -200,8 +252,11 @@ public class InputController : MonoBehaviour
         // Take the movement of the mouse and scale it by the look sensitivity. We'll calculate rotations additively, so we just need to know how far the mouse moved.
         m_movementRequest.LookDelta = new Vector2(m_lookInput.x, m_lookInput.y) * m_lookSensitivity;
 
-        // Ask player controller to apply the movement the player wants.
-        m_firstPersonController.ApplyMovement(m_movementRequest);
+        m_grappleController.Tick(transform.position, Time.deltaTime);
+        m_movementRequest.Grapple = m_grappleController.State;
+
+    // Ask player controller to apply the movement the player wants.
+    m_firstPersonController.ApplyMovement(m_movementRequest);
     }
 
     /// <summary>
@@ -215,13 +270,16 @@ public class InputController : MonoBehaviour
                           && m_moveInput.y >= m_wallRunMinForwardInput
                           && m_wallLockoutTimer <= 0f;
 
+
+
         if (canWallRun)
         {
-            WallHitInfo wall = m_parkourManager.CheckWall();
-            if (wall.HitWall)
+            WallHitInfo wall = m_parkourManager.CheckWall(m_wallNormal);
+            if (wall.HitWall && m_staminaManager.CanUseAbility(Ability.WALL_RUN))
             {
                 m_wallGraceTimer = m_wallRunGraceTime;
                 m_wallNormal = wall.Normal;
+
             }
             else
             {
@@ -237,6 +295,7 @@ public class InputController : MonoBehaviour
         if (!m_isWallRunning)
         {
             m_wallNormal = Vector3.zero;
+            m_wallRunAlong = Vector3.zero;
         }
 
         m_movementRequest.IsWallRunning = m_isWallRunning;
@@ -248,7 +307,7 @@ public class InputController : MonoBehaviour
     /// </summary>
     /// <param name="moveSpeed">How fast the player is moving originally.</param>
     /// <returns>Float representing slide speed.</returns>
-    private float HandleSlide(float moveSpeed, Vector3 moveDirection)
+    private float HandleSlide(float moveSpeed, Vector3 moveDirection, bool skipStaminaCost = false)
     {
         float slopeAcceleration = 0f;
         Vector3 ground = m_firstPersonController.GroundNormal;
@@ -265,7 +324,7 @@ public class InputController : MonoBehaviour
 
         float multiplierChange = slopeAcceleration / moveSpeed;
         if (multiplierChange > 0f)
-    {
+        {
             m_currentSlideMultiplier += multiplierChange * Time.deltaTime;
         }
         else
@@ -274,7 +333,11 @@ public class InputController : MonoBehaviour
         }
 
         m_currentSlideMultiplier = Mathf.Clamp(m_currentSlideMultiplier, m_minimumSlideMultiplier, m_maximumSlideMultiplier);
-        return moveSpeed * m_currentSlideMultiplier;
+
+        // Slide if we have the stamina, otherwise move at crawling speed.
+        return (skipStaminaCost || m_staminaManager.CanUseAbility(Ability.SLIDE))
+                ? moveSpeed * m_currentSlideMultiplier
+                : moveSpeed * m_minimumSlideMultiplier;
     }
 
     /// <summary>
@@ -299,6 +362,12 @@ public class InputController : MonoBehaviour
 
         if (m_isJumping)
         {
+            if (m_grappleController.IsGrappling)
+            {
+                m_grappleController.Release();
+                m_extraJumps = m_maxExtraJumps;
+                return HandleJump(m_jumpHeight);
+            }
 
             if (m_isWallRunning)
             {
@@ -310,13 +379,18 @@ public class InputController : MonoBehaviour
                 m_wallGraceTimer = 0f;
                 m_wallLockoutTimer = m_wallJumpLockoutTime;
 
-                return HandleJump(m_wallJumpHeight);
+                if (m_staminaManager.CanUseAbility(Ability.WALL_JUMP))
+                {
+                    return HandleJump(m_wallJumpHeight);
+                }
+
             }
-            else if (m_firstPersonController.IsGrounded || m_coyoteTimer > 0f)
+            else if ((m_firstPersonController.IsGrounded || m_coyoteTimer > 0f) && m_staminaManager.CanUseAbility(Ability.JUMP))
             {
                 verticalVelocity = HandleJump(m_jumpHeight);
             }
-            else if (m_extraJumps > 0)
+            // Don't allow double jump unless we have the stamina.
+            else if (m_extraJumps > 0 && m_staminaManager.CanUseAbility(Ability.DOUBLE_JUMP))
             {
                 verticalVelocity = HandleJump(m_extraJumpHeight);
                 m_extraJumps--;
@@ -332,38 +406,85 @@ public class InputController : MonoBehaviour
     /// <returns>Vector3 representing movement velocity.</returns>
     private Vector3 HandleHorizontalMovement()
     {
+        bool autoSlide = m_firstPersonController.IsGrounded && m_parkourManager.CheckAutoSlideSurface();
+
+        if (m_wasAutoSliding && !autoSlide && !m_isSlideToggled)
+        {
+            m_currentSlideMultiplier = m_slideMultiplier;
+        }
+        m_wasAutoSliding = autoSlide;
+
         // Calculate wall running horizontal speed.
         if (m_isWallRunning)
         {
-            // Direction along the wall, facing the way the player is looking.
             Vector3 along = Vector3.Cross(m_wallNormal, Vector3.up);
-            if (Vector3.Dot(along, transform.forward) < 0f)
+            // Pick direction from where the player faced on latch, then stay consistent along the curve.
+            Vector3 reference = m_wallRunAlong != Vector3.zero ? m_wallRunAlong : transform.forward;
+            if (Vector3.Dot(along, reference) < 0f)
             {
                 along = -along;
             }
+            m_wallRunAlong = along;
 
             m_movementRequest.IsSliding = false;
-            return along * (m_moveSpeed * m_wallRunSpeedMultiplier);
+            return along * (m_moveSpeed * m_wallRunSpeedMultiplier) + (-m_wallNormal * m_wallStickSpeed);
         }
 
         // Create movement vector based on stored player input.
         Vector3 move = transform.forward * m_moveInput.y + transform.right * m_moveInput.x;
+        move = Vector3.ClampMagnitude(move, 1f);
 
         // Make sure diagonal movement isn't faster than unidirectional movement.
         move = Vector3.ClampMagnitude(move, 1f);
-        if (m_isSlideToggled && m_firstPersonController.IsGrounded)
+
+        bool onSlope = m_firstPersonController.IsGrounded
+                       && Vector3.Angle(m_firstPersonController.GroundNormal, Vector3.up) > 5f;
+        bool isRunning = m_isSprintToggled && m_moveInput.y > 0f;
+        bool canSlide = move.sqrMagnitude > 0f && (onSlope || isRunning);
+
+        if ((m_isSlideToggled && canSlide) || autoSlide)
         {
             m_movementRequest.IsSliding = true;
-            return move * HandleSlide(m_moveSpeed, move);
+
+            Vector3 slideDirection = move;
+
+            if (autoSlide)
+            {
+                Vector3 ground = m_firstPersonController.GroundNormal;
+                Vector3 downhill = Vector3.ProjectOnPlane(Vector3.down, ground);
+                Vector3 downhillFlat = new Vector3(downhill.x, 0f, downhill.z);
+
+                // Only override the direction if there's an actual slope.
+                if (downhillFlat.sqrMagnitude > 0.0001f)
+                {
+                    slideDirection = downhillFlat.normalized + move * m_autoSlideSteering;
+                    slideDirection = Vector3.ClampMagnitude(slideDirection, 1f);
+                }
+            }
+
+            return slideDirection * HandleSlide(m_moveSpeed, slideDirection, autoSlide);
         }
         else
         {
-            m_movementRequest.IsSliding = false;
+            m_currentSlideMultiplier = m_slideMultiplier;
+            m_movementRequest.IsSliding = m_isSlideToggled;
+
+            if (m_isSlideToggled)
+            {
+                return move * (m_moveSpeed * m_crouchMultiplier);
+            }
+
             float forwardAmount = Vector3.Dot(move, transform.forward);
 
             // We should only apply a sprint boost to forward momentum.
             if (forwardAmount > 0)
             {
+                // Turn off sprinting if we don't have the stamina to sprint.
+                if (m_isSprintToggled && !m_staminaManager.CanUseAbility(Ability.RUN)) {
+                    Debug.Log("Sprint turned off because stamina was too low.");
+                    m_isSprintToggled = false;
+                }
+
                 float adjustedSpeed = m_isSprintToggled ? m_moveSpeed * m_sprintMultiplier : m_moveSpeed;
 
                 Vector3 forwardMove = (forwardAmount * transform.forward) * adjustedSpeed;
@@ -407,11 +528,24 @@ public class InputController : MonoBehaviour
     /// <param name="value">Information about input being passed to controller.</param>
     public void OnSprint(InputAction.CallbackContext value)
     {
-        if (value.started)
+        if (m_sprintUsesToggle)
         {
-            m_isSprintToggled = !m_isSprintToggled;
+            if (value.started)
+            {
+                m_isSprintToggled = !m_isSprintToggled;
+            }
         }
-      
+        else
+        {
+            m_isSprintToggled = value.ReadValueAsButton();
+        }
+    }
+
+    public void SetSprintToggleMode(bool useToggle)
+    {
+        m_sprintUsesToggle = useToggle;
+        m_isSprintToggled = false;
+        PlayerPrefs.SetInt("SprintToggle", useToggle ? 1 : 0);
     }
 
     /// <summary>
@@ -436,15 +570,39 @@ public class InputController : MonoBehaviour
     /// <param name="value">Information about input being passed to controller.</param>
     public void OnSlide(InputAction.CallbackContext value)
     {
-        if (value.started)
+        if (m_slideUsesToggle)
         {
-            m_isSlideToggled = !m_isSlideToggled;
-
-            if (!m_isSlideToggled)
+            if (value.started)
             {
+                m_isSlideToggled = !m_isSlideToggled;
+
+                if (!m_isSlideToggled)
+                {
+                    m_currentSlideMultiplier = m_slideMultiplier;
+                }
+            }
+        }
+        else
+        {
+            if (value.started)
+            {
+                m_isSlideToggled = true;
+            }
+            else if (value.canceled)
+            {
+                m_isSlideToggled = false;
                 m_currentSlideMultiplier = m_slideMultiplier;
             }
         }
+    }
+
+    public void SetSlideToggleMode(bool useToggle)
+    {
+        m_slideUsesToggle = useToggle;
+        m_isSlideToggled = false;
+        m_currentSlideMultiplier = m_slideMultiplier;
+        PlayerPrefs.SetInt("SlideToggle", useToggle ? 1 : 0);
+
     }
 
     public void OnInteract(InputAction.CallbackContext value)
@@ -458,4 +616,24 @@ public class InputController : MonoBehaviour
             m_movementRequest.IsInteracting = false;
         }
     }
+
+    public void UpdateDebugData(DebugMenu.DebugData data)
+    {
+        data.m_moveSpeed = m_moveSpeed;
+        data.m_sprintMultiplier = m_sprintMultiplier;
+        data.m_jumpHeight = m_jumpHeight;
+        data.m_extraJumpHeight = m_extraJumpHeight;
+        data.m_lookSensitivity = m_lookSensitivity;
+    }
+
+    public void UpdateViaDebugData(DebugMenu.DebugData data)
+    {
+        m_moveSpeed = data.m_moveSpeed;
+        m_sprintMultiplier = data.m_sprintMultiplier;
+        m_jumpHeight = data.m_jumpHeight;
+        m_extraJumpHeight = data.m_extraJumpHeight;
+        m_lookSensitivity = data.m_lookSensitivity;
+    }
+
+
 }
