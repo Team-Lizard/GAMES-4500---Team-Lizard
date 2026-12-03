@@ -67,6 +67,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c4452a2db9ff8d4099e4f94a4aa4af0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTriggerArea
+  m_isEnabled: 1
   m_canReactivate: 0
   m_cooldown: 0
   m_conditions: []
