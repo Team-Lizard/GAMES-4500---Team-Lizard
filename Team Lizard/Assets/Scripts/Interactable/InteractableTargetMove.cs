@@ -1,7 +1,5 @@
-using NUnit.Framework;
 using System;
 using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -33,10 +31,20 @@ namespace Interactable
         [Tooltip("Location of path start relative to object's position.")]
         private Vector3 m_relativeStartPosition;
 
+        [SerializeField]
+        [Tooltip("Repeat the played range of movements until stopped.")]
+        private bool m_loop;
+
+        [SerializeField]
+        [Tooltip("When looping, snap back to the original start position. If off, each lap continues from where the last one ended.")]
+        private bool m_resetPositionOnLoop;
+
+        private Vector3 m_loopOffset;
         private Vector3 m_initialPosition;
         private float m_currentTime;
         private int m_index;
         private int m_end;
+        private int m_loopStart;
 
         void Awake()
         {
@@ -61,11 +69,12 @@ namespace Interactable
 
             int end = Mathf.Min(to, m_segments.Count);
             m_end = replay ? end : Mathf.Max(m_end, end);
+            m_loopStart = from - 1;
         }
 
         private Vector3 PointAt(int index)
         {
-            Vector3 point = m_initialPosition;
+            Vector3 point = m_initialPosition + m_loopOffset;
             for (int i = 0; i < index && i < m_segments.Count; i++)
             {
                 point += m_segments[i].m_movementAmount;
@@ -98,6 +107,13 @@ namespace Interactable
             {
                 m_index++;
                 m_currentTime = 0;
+
+                // Wrap back to the first move of the range
+                if (m_loop && m_index >= m_end)
+                {
+                    m_loopOffset = m_resetPositionOnLoop ? Vector3.zero : m_loopOffset + PointAt(m_end) - PointAt(m_loopStart);
+                    m_index = m_loopStart;
+                }
             }
         }
     }
