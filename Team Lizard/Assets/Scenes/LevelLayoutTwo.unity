@@ -18254,6 +18254,7 @@ Transform:
   - {fileID: 289646842}
   - {fileID: 1326341718}
   - {fileID: 1049190491}
+  - {fileID: 1795597028}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &492434971
@@ -84992,6 +84993,84 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1106336963}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
+--- !u!1001 &1795597027
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 488512308}
+    m_Modifications:
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 5.3568
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.2842
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.43652
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -21.13022
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -16.269491
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055765434849607678, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 4055765434849607678, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.374
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985930446137547306, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+      propertyPath: m_Name
+      value: Anti-Grav Checkpoint
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+--- !u!4 &1795597028 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
+  m_PrefabInstance: {fileID: 1795597027}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1801906185
 GameObject:
   m_ObjectHideFlags: 0
