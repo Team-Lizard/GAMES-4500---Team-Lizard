@@ -18,6 +18,9 @@ namespace Interactable
 
         [Tooltip("Time it should take for object to get from one point to another.")]
         public float m_transitTime;
+
+        [Tooltip("Rotation Amount")]
+        public float m_rotationAmount;
     }
 
     public class InteractableTargetMove : MonoBehaviour, IInteractableTarget
@@ -87,7 +90,10 @@ namespace Interactable
 
             Vector3 start = PointAt(m_index);
             transform.position = BezierCurve.EvaluatePoint(start, start + segment.m_movementAmount, start + segment.m_curveAmount, scaledT);
-            
+
+            // Rotate the Obejct
+            transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.Euler(0f, segment.m_rotationAmount, 0f), scaledT);
+
             if (scaledT >= 1)
             {
                 m_index++;
