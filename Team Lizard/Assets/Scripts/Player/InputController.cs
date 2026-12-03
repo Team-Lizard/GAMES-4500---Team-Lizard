@@ -467,9 +467,11 @@ public class InputController : MonoBehaviour
         else
         {
             m_currentSlideMultiplier = m_slideMultiplier;
-            m_movementRequest.IsSliding = m_isSlideToggled;
 
-            if (m_isSlideToggled)
+            bool crouching = m_isSlideToggled || m_firstPersonController.IsStuckCrouched;
+            m_movementRequest.IsSliding = crouching;
+
+            if (crouching)
             {
                 return move * (m_moveSpeed * m_crouchMultiplier);
             }
