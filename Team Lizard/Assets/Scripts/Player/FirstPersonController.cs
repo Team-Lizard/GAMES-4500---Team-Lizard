@@ -138,6 +138,11 @@ public class FirstPersonController : MonoBehaviour
     /// </summary>
     public float GravityMagnitude => Mathf.Abs(m_gravity);
 
+    /// <summary>
+    /// True when crouched with a ceiling too low to stand.
+    /// </summary>
+    public bool IsStuckCrouched => m_isCrouched && !CanStand();
+
     private void Awake()
     {
         m_characterController = gameObject.GetComponent<CharacterController>();
