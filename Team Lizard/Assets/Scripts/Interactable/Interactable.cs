@@ -125,10 +125,12 @@ namespace Interactable
                 if (resultObject is IInteractableTarget target)
                 {
                     target.OnActivate();
-                    return;
+                } else
+                {
+                    Debug.Log(" resultObject is not implementing IInteractableTarget.cs");
                 }
 
-                Debug.Log(" resultObject is not implementing IInteractableTarget.cs");
+                
             }
         }
 
