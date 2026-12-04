@@ -12098,6 +12098,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4fdd40f5d2b89145aa89e9002299874, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetControlTrigger
+  m_instanceDescription: enable low gravity timer
   m_targetInteractable: {fileID: 812619355}
   m_triggerEnabled: 0
 --- !u!114 &281642661
@@ -12112,6 +12113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4fdd40f5d2b89145aa89e9002299874, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetControlTrigger
+  m_instanceDescription: disable low gravity timer
   m_targetInteractable: {fileID: 812619356}
   m_triggerEnabled: 0
 --- !u!1001 &289456587
@@ -14466,6 +14468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4fdd40f5d2b89145aa89e9002299874, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetControlTrigger
+  m_instanceDescription: enable regular gravity timer
   m_targetInteractable: {fileID: 812619355}
   m_triggerEnabled: 1
 --- !u!114 &364894760
@@ -14480,6 +14483,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4fdd40f5d2b89145aa89e9002299874, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetControlTrigger
+  m_instanceDescription: enable low gravity timer
   m_targetInteractable: {fileID: 812619356}
   m_triggerEnabled: 1
 --- !u!1 &367145936
@@ -32340,14 +32344,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a060859e25f09254eba9a55d7cd3a671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTimer
-  m_isEnabled: 1
+  m_instanceDescription: set regular gravity on timer
+  m_isEnabled: 0
   m_canReactivate: 1
   m_cooldown: 0
   m_conditions: []
   m_waitTime: 10
   m_delay: 5
   m_timerActivatedObjects:
-  - {fileID: 1326341714}
+  - {fileID: 1326341715}
 --- !u!114 &812619356
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32360,14 +32365,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a060859e25f09254eba9a55d7cd3a671, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTimer
-  m_isEnabled: 1
+  m_instanceDescription: set low gravity on timer
+  m_isEnabled: 0
   m_canReactivate: 1
   m_cooldown: 0
   m_conditions: []
   m_waitTime: 10
   m_delay: 0
   m_timerActivatedObjects:
-  - {fileID: 1326341714}
+  - {fileID: 1272053487}
 --- !u!1 &814066539 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ae07100c0a80b4423a6a2f9b83e0ae7c, type: 3}
@@ -70725,6 +70731,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3092423438183872096, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_instanceDescription
+      value: turn timer on/off
+      objectReference: {fileID: 0}
+    - target: {fileID: 3092423438183872096, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_resultObjectsExit.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -70766,7 +70776,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_instanceDescription
-      value: 
+      value: set low gravity
       objectReference: {fileID: 0}
     - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_firstPersonController
@@ -70782,7 +70792,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_instanceDescription
-      value: 
+      value: set normal gravity
       objectReference: {fileID: 0}
     - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_firstPersonController
@@ -71802,17 +71812,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
   m_PrefabInstance: {fileID: 525206954}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1326341714 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
-  m_PrefabInstance: {fileID: 1272053486}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ca572e3611f55d445b4946450bf80c67, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetChangePhysicsConstant
 --- !u!114 &1326341715 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
@@ -71873,6 +71872,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31042a6d9d068114b9fc2f335d57a087, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractablePlatformAcquired
+  m_instanceDescription: 
   m_isEnabled: 1
   m_canReactivate: 0
   m_cooldown: 0
