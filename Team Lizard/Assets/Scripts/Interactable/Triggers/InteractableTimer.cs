@@ -32,7 +32,7 @@ namespace Interactable
                 m_resultObjects = m_timerActivatedObjects;
                 base.OnInteract();
             }
-            else if (m_time >= m_delay)
+            else if (!m_hasActivated && m_time >= m_delay)
             {
                 m_time = m_waitTime;
 
