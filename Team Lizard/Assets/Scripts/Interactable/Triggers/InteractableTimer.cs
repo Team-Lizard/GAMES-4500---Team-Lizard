@@ -14,6 +14,7 @@ namespace Interactable
         private float m_delay;
 
         [SerializeField]
+        [ShowInstanceDescription]
         [Tooltip("Objects that will be activated by the button being pressed.")]
         private List<MonoBehaviour> m_timerActivatedObjects;
         

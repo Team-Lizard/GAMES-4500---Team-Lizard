@@ -3,6 +3,12 @@ using UnityEngine;
 
 public class WindArea : MonoBehaviour, IInteractableTarget
 {
+    // Instance description that appears in references to this script.
+    [SerializeField]
+    [ComponentDescription]
+    private string m_instanceDescription;
+    public string InstanceDescription => m_instanceDescription;
+
     [SerializeField]
     [Tooltip("Velocity that player is pushed at in wind trigger.")]
     Vector3 m_windSpeed;

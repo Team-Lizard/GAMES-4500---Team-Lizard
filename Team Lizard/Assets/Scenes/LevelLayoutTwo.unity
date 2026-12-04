@@ -4349,6 +4349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d26b0c7a25c61a8408bc6b107cf5cdd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetVariable
+  m_instanceDescription: 
   m_variableName: Fuse Boxes
   m_value: 3
 --- !u!64 &175963813
@@ -64629,6 +64630,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3092423438183872096, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_resultObjectsEnter.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3092423438183872096, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: 'm_resultObjectsEnter.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1272053487}
     - target: {fileID: 5830591756705037012, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_Name
       value: GravityArea
@@ -64636,6 +64645,14 @@ PrefabInstance:
     - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_value
       value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_instanceName
+      value: Weak gravity
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_instanceDescription
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_firstPersonController
@@ -64646,6 +64663,14 @@ PrefabInstance:
       value: -9.81
       objectReference: {fileID: 0}
     - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_instanceName
+      value: Normal gravity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_instanceDescription
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_firstPersonController
       value: 
       objectReference: {fileID: 1942559563}
@@ -64654,6 +64679,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+--- !u!114 &1272053487 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+  m_PrefabInstance: {fileID: 1272053486}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca572e3611f55d445b4946450bf80c67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetChangePhysicsConstant
 --- !u!1001 &1274126028
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -65687,6 +65723,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31042a6d9d068114b9fc2f335d57a087, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractablePlatformAcquired
+  m_isEnabled: 1
   m_canReactivate: 0
   m_cooldown: 0
   m_conditions:
@@ -65712,6 +65749,7 @@ MonoBehaviour:
   m_waitTime: 0
   m_waitForPlayer: 1
   m_returnToStart: 0
+  m_instanceDescription: 
 --- !u!4 &1328236566 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 437e97798a45a364d8da599ae0d9834b, type: 3}
@@ -88665,6 +88703,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d26b0c7a25c61a8408bc6b107cf5cdd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractableTargetVariable
+  m_instanceDescription: 
   m_variableName: Fuse Boxes
   m_value: 3
 --- !u!64 &2100513879
