@@ -27,7 +27,6 @@ namespace Interactable
 
             if (m_hasActivated && m_time >= m_waitTime)
             {
-                Debug.Log($"Timer activated at {m_time}");
                 m_time = 0;
 
                 m_resultObjects = m_timerActivatedObjects;
@@ -35,7 +34,6 @@ namespace Interactable
             }
             else if (!m_hasActivated && m_time >= m_delay)
             {
-                Debug.Log($"Timer delay over at {m_time}");
                 m_time = m_waitTime;
 
                 m_hasActivated = true;
