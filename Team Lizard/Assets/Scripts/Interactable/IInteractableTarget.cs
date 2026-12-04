@@ -2,7 +2,8 @@
 
 namespace Interactable
 {
-    public interface IInteractableTarget
+    
+    public interface IInteractableTarget : IDescribedComponent
     {
         public void OnActivate();
     }

@@ -23,6 +23,12 @@ namespace Interactable
 
     public class InteractableTargetMove : MonoBehaviour, IInteractableTarget
     {
+        // Instance description that appears in references to this script.
+        [SerializeField]
+        [ComponentDescription]
+        private string m_instanceDescription;
+        public string InstanceDescription => m_instanceDescription;
+        
         [SerializeField]
         [Tooltip("List of movements")]
         private List<MoveSegment> m_segments = new();
