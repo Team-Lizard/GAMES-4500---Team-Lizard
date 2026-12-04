@@ -3,14 +3,14 @@ using UnityEditor;
 using JetBrains.Annotations;
 using UnityEngine.UI;
 
-[CustomPropertyDrawer(typeof(ComponentTitleAttribute))]
-public class ComponentTitleDrawer : PropertyDrawer
+[CustomPropertyDrawer(typeof(ComponentDescriptionAttribute))]
+public class ComponentDescriptionDrawer : PropertyDrawer
 {
     public override void OnGUI(Rect position, SerializedProperty property, GUIContent label)
     {
         if (property.propertyType != SerializedPropertyType.String)
         {
-            EditorGUI.LabelField(position, label.text, "Use [ComponentTitle] with strings only.");
+            EditorGUI.LabelField(position, label.text, "Use [ComponentDescription] with strings only.");
             return;
         }
 
@@ -18,16 +18,15 @@ public class ComponentTitleDrawer : PropertyDrawer
 
         GUIStyle headerStyle = new GUIStyle(EditorStyles.textField)
         {
-            fontStyle = FontStyle.Bold,
-            fontSize = 13,
             alignment = TextAnchor.MiddleLeft
         };
 
-        property.stringValue = EditorGUI.TextField(position, property.stringValue, headerStyle);
+        Rect prefixRect = EditorGUI.PrefixLabel(position, GUIUtility.GetControlID(FocusType.Passive), label);
+        property.stringValue = EditorGUI.TextField(prefixRect, property.stringValue, headerStyle);
 
         if (string.IsNullOrEmpty(property.stringValue))
         {
-            ComponentTitleAttribute titleAttribute = (ComponentTitleAttribute)attribute;
+            ComponentDescriptionAttribute titleAttribute = (ComponentDescriptionAttribute)attribute;
 
             GUIStyle placeholderStyle = new GUIStyle(EditorStyles.label)
             {
@@ -35,8 +34,7 @@ public class ComponentTitleDrawer : PropertyDrawer
                 normal = { textColor = Color.gray }
             };
 
-            Rect placeholderRect = new Rect(position.x + 4, position.y, position.width, position.height);
-            EditorGUI.LabelField(placeholderRect, titleAttribute.Placeholder, placeholderStyle);
+            EditorGUI.LabelField(prefixRect, titleAttribute.Placeholder, placeholderStyle);
         }
 
         EditorGUI.EndProperty();

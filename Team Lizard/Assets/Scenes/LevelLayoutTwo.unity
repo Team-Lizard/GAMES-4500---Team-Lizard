@@ -64638,12 +64638,20 @@ PrefabInstance:
       value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_instanceName
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6910723950907217659, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_firstPersonController
       value: 
       objectReference: {fileID: 1942559563}
     - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_value
       value: -9.81
+      objectReference: {fileID: 0}
+    - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
+      propertyPath: m_instanceName
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8464052713267752732, guid: 0e12bb5dda7b93c44ade34d148626c19, type: 3}
       propertyPath: m_firstPersonController
@@ -65687,6 +65695,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31042a6d9d068114b9fc2f335d57a087, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable.InteractablePlatformAcquired
+  m_isEnabled: 1
   m_canReactivate: 0
   m_cooldown: 0
   m_conditions:
