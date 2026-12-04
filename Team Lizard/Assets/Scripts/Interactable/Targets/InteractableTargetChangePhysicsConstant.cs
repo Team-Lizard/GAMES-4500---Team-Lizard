@@ -6,6 +6,9 @@ namespace Interactable
 {
     public class InteractableTargetChangePhysicsConstant : MonoBehaviour, IInteractableTarget
     {
+        [ComponentTitle("Short title describing purpose of this instance...")]
+        [SerializeField]
+        private string m_instanceName;
 
         [Tooltip("Constant to change.")]
         [SerializeField]

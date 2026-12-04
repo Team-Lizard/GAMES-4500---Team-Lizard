@@ -6,7 +6,6 @@ namespace Interactable
 {
     public class InteractableTargetControlTrigger : MonoBehaviour, IInteractableTarget
     {
-
         [Tooltip("Interactable to control.")]
         [SerializeField]
         private Interactable m_targetInteractable;
