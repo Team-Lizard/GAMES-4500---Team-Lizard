@@ -9,6 +9,11 @@ namespace Interactable
     /// </summary>
     public abstract class Interactable : MonoBehaviour
     {
+        // Instance description that appears in references to this script.
+        [SerializeField]
+        [ComponentDescription]
+        private string m_instanceDescription;
+        public string InstanceDescription => m_instanceDescription;
 
         [SerializeField]
         [Tooltip("Whether the trigger can activate at all.")]
