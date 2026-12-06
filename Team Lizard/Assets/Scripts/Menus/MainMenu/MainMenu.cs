@@ -1,5 +1,6 @@
 using Menus;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 using UnityEngine.Video;
 
@@ -16,6 +17,10 @@ public class MainMenu : MonoBehaviour
     [SerializeField]
     [Tooltip("The reusable settings menu opened from the main menu.")]
     private SettingsMenu m_settingsMenu;
+
+    [SerializeField]
+    [Tooltip("The name of the level that should be loaded when start is pressed; make sure the scene is inside the build profile (go to File -> Build Profiles)")]
+    private string m_startLevel;
 
     private PanelRenderer m_panelRenderer;
     private VideoPlayer m_videoPlayer;
@@ -131,9 +136,12 @@ public class MainMenu : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// starts the game by loading the level in m_startlevel
+    /// </summary>
     private void OnStartButtonPressed()
     {
-
+        SceneManager.LoadScene(m_startLevel);
     }
 
     private void OnSettingsButtonPressed()
