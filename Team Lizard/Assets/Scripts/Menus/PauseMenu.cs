@@ -16,6 +16,10 @@ namespace Menus
         [Tooltip("The Pause Menu UI.")]
         private VisualTreeAsset m_menuUI;
 
+        [SerializeField]
+        [Tooltip("The reusable settings menu opened from the pause menu.")]
+        private SettingsMenu m_settingsMenu;
+
         private PanelRenderer m_panelRenderer;
         // The PanelRenderer's root, used when swapping between pause and settings UI.
         private VisualElement m_root;
@@ -40,6 +44,11 @@ namespace Menus
         {
             m_panelRenderer = GetComponent<PanelRenderer>();
             m_playerInput = m_playerObject.GetComponent<PlayerInput>();
+
+            if (m_settingsMenu == null)
+            {
+                m_settingsMenu = GetComponent<SettingsMenu>();
+            }
 
             m_prevTimeScale = Time.timeScale;
             m_visible = false;
@@ -87,11 +96,18 @@ namespace Menus
         /// </summary>
         public void OnPause(InputAction.CallbackContext value)
         {
-            // if we cancel the pause action for example, don't toggle pause
-            if (!value.performed || !m_shouldEscShowMenu)
+            if (!value.performed)
             {
                 return;
             }
+
+            // While settings are open, Esc returns to the menu that opened them.
+            if (!m_shouldEscShowMenu)
+            {
+                m_settingsMenu?.Close();
+                return;
+            }
+
             TogglePauseMenu();
         }
 
@@ -187,9 +203,23 @@ namespace Menus
         /// </summary>
         private void LoadSettingsMenu()
         {
-            m_root.Clear();
             m_shouldEscShowMenu = false;
-            GetComponent<SettingsMenu>().LoadMenuUI(m_panelRenderer, m_root, LoadPauseMenu);
+            if (m_settingsMenu == null)
+            {
+                Debug.LogError("Pause menu cannot open settings because no SettingsMenu is assigned.");
+                m_shouldEscShowMenu = true;
+                return;
+            }
+
+            m_settingsMenu.Open(m_root, ReturnToPauseMenu);
+        }
+
+        /// <summary>
+        /// Restores the pause menu after leaving settings.
+        /// </summary>
+        private void ReturnToPauseMenu()
+        {
+            LoadPauseMenu(m_panelRenderer, m_root);
         }
     }
 }

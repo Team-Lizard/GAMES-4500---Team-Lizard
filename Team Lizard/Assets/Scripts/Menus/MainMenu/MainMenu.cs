@@ -13,6 +13,10 @@ public class MainMenu : MonoBehaviour
     [Tooltip("The background video clip.")]
     private VideoClip m_menuBackground;
 
+    [SerializeField]
+    [Tooltip("The reusable settings menu opened from the main menu.")]
+    private SettingsMenu m_settingsMenu;
+
     private PanelRenderer m_panelRenderer;
     private VideoPlayer m_videoPlayer;
     private RenderTexture m_videoTexture;
@@ -23,6 +27,12 @@ public class MainMenu : MonoBehaviour
     private void Start()
     {
         m_panelRenderer = GetComponent<PanelRenderer>();
+
+        if (m_settingsMenu == null)
+        {
+            m_settingsMenu = GetComponent<SettingsMenu>();
+        }
+
         m_panelRenderer.RegisterUIReloadCallback(OnUIReload);
 
         if (m_menuBackground == null)
@@ -128,15 +138,28 @@ public class MainMenu : MonoBehaviour
 
     private void OnSettingsButtonPressed()
     {
-        m_root.Clear();
-        GetComponent<SettingsMenu>().LoadMenuUI(m_panelRenderer, m_root, LoadMainMenu);
+        if (m_settingsMenu == null)
+        {
+            Debug.LogError("Main menu cannot open settings because no SettingsMenu is assigned.", this);
+            return;
+        }
+
+        if (m_background == null)
+        {
+            Debug.LogError("Main menu cannot open settings because MenuBackground is missing.", this);
+            return;
+        }
+
+        // Keep MenuBackground itself alive so its video texture remains visible.
+        // SettingsMenu clears only this element's children before adding its UI.
+        m_settingsMenu.Open(m_background, LoadMainMenu);
     }
 
-    private void LoadMainMenu(PanelRenderer panelRenderer, VisualElement root)
+    private void LoadMainMenu()
     {
-        root.Clear();
-        m_menuUI.CloneTree(root);
-        OnUIReload(panelRenderer, root);
+        m_root.Clear();
+        m_menuUI.CloneTree(m_root);
+        OnUIReload(m_panelRenderer, m_root);
     }
 
     private void OnExitButtonPressed()
