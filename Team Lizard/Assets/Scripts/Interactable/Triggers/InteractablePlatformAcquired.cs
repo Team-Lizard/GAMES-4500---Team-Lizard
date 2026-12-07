@@ -11,6 +11,7 @@ namespace Interactable
         /// The use of InteractableTarget allows this class to call its interface method
         /// </summary>
         [SerializeField]
+        [ShowInstanceDescription]
         [Tooltip("The GameObject that will be affected by the trigger area when the player enters.")]
         private List<MonoBehaviour> m_platformActivatedObjects;
 
