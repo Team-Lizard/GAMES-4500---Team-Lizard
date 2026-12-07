@@ -131,6 +131,10 @@ GameObject:
   - component: {fileID: 38706008}
   - component: {fileID: 38706010}
   - component: {fileID: 38706011}
+  - component: {fileID: 38706012}
+  - component: {fileID: 38706013}
+  - component: {fileID: 38706015}
+  - component: {fileID: 38706014}
   m_Layer: 5
   m_Name: StraightUpTheTitleScreen
   m_TagString: Untagged
@@ -223,7 +227,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 168c65200649e864f883d66de2420fd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_menuUI: {fileID: 9197481963319205126, guid: 06df9602e1f5454419129b967971bcd9, type: 3}
   m_menuBackground: {fileID: 32900000, guid: 9aaf856ec86c67a4fbf0b990abf130f3, type: 3}
+  m_settingsMenu: {fileID: 38706012}
+  m_startLevel: Gym
 --- !u!328 &38706011
 VideoPlayer:
   m_ObjectHideFlags: 0
@@ -258,6 +265,64 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &38706012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38706007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6689fc03aab4ed0b91d9b22c948072f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Menus.SettingsMenu
+  m_menuUI: {fileID: 9197481963319205126, guid: 2a4ee679afdf7ac46aafadce9c7b37b4, type: 3}
+--- !u!114 &38706013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38706007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f2bf40fc87e6a4b984f9ef19d6365c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugMenu
+  m_menuUI: {fileID: 9197481963319205126, guid: 8c3f2a1d7e6b4c59a0f8d2e4b6c1a9f3, type: 3}
+  m_playerObject: {fileID: 0}
+  m_bindingUI: {fileID: 9197481963319205126, guid: 4bcf2cdfceeff024d990a5886bb671b7, type: 3}
+--- !u!114 &38706014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38706007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f908b3c107267f944b4a26607e9932b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InputBindingsMenu
+  m_menuUI: {fileID: 9197481963319205126, guid: 8c3f2a1d7e6b4c59a0f8d2e4b6c1a9f3, type: 3}
+  m_inputActionAsset: {fileID: -944628639613478452, guid: b9877ba5dedd6f94591166917da37e37, type: 3}
+  m_bindingUI: {fileID: 9197481963319205126, guid: 477445ef0c8e3ce43819b594595777e5, type: 3}
+--- !u!114 &38706015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 38706007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42bbb65eef9331947b958b4a4bd2b0b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OptionsMenu
+  m_menuUI: {fileID: 9197481963319205126, guid: 8c3f2a1d7e6b4c59a0f8d2e4b6c1a9f3, type: 3}
+  m_bindingUI: {fileID: 9197481963319205126, guid: 2d6f0b4a6c9e4f1a8b7c3d5e9f0a1b2c, type: 3}
+  m_playerObject: {fileID: 0}
 --- !u!1 &620345137
 GameObject:
   m_ObjectHideFlags: 0
