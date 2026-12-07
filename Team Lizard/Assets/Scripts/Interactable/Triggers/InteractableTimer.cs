@@ -39,6 +39,11 @@ namespace Interactable
                 m_hasActivated = true;
             }
         }
+        protected override void OnCanActivate()
+        {
+            m_time = 0;
+            m_hasActivated = false;
+        }
     }
 }
 
