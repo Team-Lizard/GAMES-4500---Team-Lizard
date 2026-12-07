@@ -776,6 +776,11 @@
 				<Sound Name="pink noise 1" ID="{113D3380-0CA7-48E0-AE61-C616F5551269}" ShortID="546291895">
 					<PropertyList>
 						<Property Name="IsLoopingEnabled" Type="bool" Value="True"/>
+						<Property Name="Volume" Type="Real64">
+							<ValueList>
+								<Value>-15</Value>
+							</ValueList>
+						</Property>
 					</PropertyList>
 					<ReferenceList>
 						<Reference Name="Conversion">

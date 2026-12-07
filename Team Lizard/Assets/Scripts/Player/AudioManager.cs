@@ -42,4 +42,25 @@ public class AudioManager : MonoBehaviour
     {
         m_jumpEvent.Post(gameObject);
     }
+    public void PlayWallRun()
+    {
+        m_jumpEvent.Post(gameObject);
+    }
+    public void PlaySlide()
+    {
+        m_jumpEvent.Post(gameObject);
+    }
+    public void PlayJumpScare()
+    {
+        m_jumpEvent.Post(gameObject);
+    }
+    public void PlayLanding()
+    {
+        m_jumpEvent.Post(gameObject);
+    }
+    public void PlayPinkNoise()
+    {
+        m_jumpEvent.Post(gameObject);
+    }
+
 }
