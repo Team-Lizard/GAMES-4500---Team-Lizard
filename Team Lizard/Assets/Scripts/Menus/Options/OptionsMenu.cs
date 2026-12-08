@@ -70,7 +70,6 @@ public class OptionsMenu : MonoBehaviour, ISubMenu
         m_playerObject.GetComponent<InputController>().SetSlideToggleMode(!holdToSlide);
     }
 
-
 }
 
 public class OptionData
