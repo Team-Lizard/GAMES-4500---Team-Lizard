@@ -8,8 +8,8 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Robot's footstep sound")]
     public AK.Wwise.Event m_robotFootstepEvent;
 
-    [Tooltip("")]
-    private AK.Wwise.Event m_jumpEvent;
+    [Tooltip("Jump Sound")]
+    public AK.Wwise.Event m_jumpEvent;
 
     [Tooltip("Landing sound")]
     public AK.Wwise.Event m_landingEvent;
@@ -44,23 +44,15 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayWallRun()
     {
-        m_jumpEvent.Post(gameObject);
+        m_wallRunFootstepEvent.Post(gameObject);
     }
     public void PlaySlide()
     {
-        m_jumpEvent.Post(gameObject);
-    }
-    public void PlayJumpScare()
-    {
-        m_jumpEvent.Post(gameObject);
+        m_slidingEvent.Post(gameObject);
     }
     public void PlayLanding()
     {
-        m_jumpEvent.Post(gameObject);
-    }
-    public void PlayPinkNoise()
-    {
-        m_jumpEvent.Post(gameObject);
+        m_landingEvent.Post(gameObject);
     }
 
 }
