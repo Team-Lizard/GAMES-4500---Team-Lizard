@@ -18,8 +18,6 @@ public class OptionsMenu : MonoBehaviour, ISubMenu
     [Tooltip("The player object associated with this scene")]
     private MonoBehaviour m_playerObject;
 
-    private InputController m_inputController;
-
     private const string SPRINT_TOGGLE_TEXT = "Hold to sprint";
     private const string SLIDE_TOGGLE_TEXT = "Hold to slide";
 
@@ -33,8 +31,6 @@ public class OptionsMenu : MonoBehaviour, ISubMenu
         List<OptionData> options = new List<OptionData>();
         options.Add(new OptionData(SPRINT_TOGGLE_TEXT, ToggleSprint, "SprintToggle"));
         options.Add(new OptionData(SLIDE_TOGGLE_TEXT, ToggleSlide, "SlideToggle"));
-
-        m_inputController = m_playerObject.GetComponent<InputController>();
 
         foreach (OptionData data in options)
         {
@@ -54,13 +50,26 @@ public class OptionsMenu : MonoBehaviour, ISubMenu
 
     private void ToggleSprint(bool holdToSprint)
     {
-        m_inputController.SetSprintToggleMode(!holdToSprint);
+        PlayerPrefs.SetInt("SprintToggle", holdToSprint ? 0 : 1);
+        if (m_playerObject == null)
+        {
+            return;
+        }
+
+        m_playerObject.GetComponent<InputController>().SetSprintToggleMode(!holdToSprint);
     }
 
     private void ToggleSlide(bool holdToSlide)
     {
-        m_inputController.SetSlideToggleMode(!holdToSlide);
+        PlayerPrefs.SetInt("SlideToggle", holdToSlide ? 0 : 1);
+        if (m_playerObject == null)
+        {
+            return;
+        }
+
+        m_playerObject.GetComponent<InputController>().SetSlideToggleMode(!holdToSlide);
     }
+
 
 }
 
