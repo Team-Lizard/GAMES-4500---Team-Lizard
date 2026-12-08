@@ -7,9 +7,9 @@
 >
     <Style src="StyleSheets/MainMenu.uss" />
     <ui:VisualElement name="MenuBackground" picking-mode="Ignore">
-        <ui:Button name="StartButton" text="Start"/>
-        <ui:Button name="SettingsButton" text="Settings"/>
-        <ui:Button name="ExitButton" text="Exit"/>
+        <ui:Button name="StartButton" class="MainMenuButton" text="Start"/>
+        <ui:Button name="SettingsButton" class="MainMenuButton" text="Settings"/>
+        <ui:Button name="ExitButton" class="MainMenuButton" text="Exit"/>
 
     </ui:VisualElement>
 
