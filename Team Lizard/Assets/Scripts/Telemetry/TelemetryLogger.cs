@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Text;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TelemetryLogger : MonoBehaviour
 {
@@ -34,7 +35,8 @@ public class TelemetryLogger : MonoBehaviour
         }
         Instance = this;
 
-        string folder = Path.Combine(Application.persistentDataPath, "TelemetryLogs");
+        string sceneName = SceneManager.GetActiveScene().name;
+        string folder = Path.Combine(Application.persistentDataPath, "TelemetryLogs", sceneName);
         Directory.CreateDirectory(folder);
 
         string timestamp = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
