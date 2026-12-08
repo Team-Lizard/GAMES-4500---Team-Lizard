@@ -76,7 +76,8 @@
     min-width: 280px;
 }
 
-.MenuButton:hover {
+.MenuButton:hover,
+.MenuButton:focus{
     background-color: var(--selected);
     border-color: var(--selected);
 }

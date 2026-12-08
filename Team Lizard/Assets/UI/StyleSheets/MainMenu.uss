@@ -1,0 +1,41 @@
+﻿:root {
+    --background: rgba(8, 12, 28, 0.94);
+    --item-background: rgba(255, 255, 255, 0.08);
+    --selected: rgba(255, 255, 255, 0.18);
+}
+
+#MenuBackground {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.12);
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.MainMenuButton {
+    position: relative;
+    top: 40px;
+    width: 120px;
+    height: 52px;
+    margin: 10px;
+    background-color: var(--background);
+    border-width: 1px;
+    border-color: var(--item-background);
+    border-radius: 6px;
+    color: white;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    font-size: 18px;
+}
+
+.MainMenuButton:hover,
+.MainMenuButton:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+}
