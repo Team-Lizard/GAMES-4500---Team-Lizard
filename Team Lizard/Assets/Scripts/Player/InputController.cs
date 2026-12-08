@@ -360,8 +360,11 @@ public class InputController : MonoBehaviour
     {
         float verticalVelocity = 0;
 
-        if (m_isJumping)
+        if (!m_isJumping)
         {
+            return verticalVelocity;
+        }
+
             if (m_grappleController.IsGrappling)
             {
                 m_grappleController.Release();
