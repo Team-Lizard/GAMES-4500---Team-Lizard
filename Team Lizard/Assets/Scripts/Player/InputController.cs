@@ -270,8 +270,6 @@ public class InputController : MonoBehaviour
                           && m_moveInput.y >= m_wallRunMinForwardInput
                           && m_wallLockoutTimer <= 0f;
 
-
-
         if (canWallRun)
         {
             WallHitInfo wall = m_parkourManager.CheckWall(m_wallNormal);
@@ -360,41 +358,43 @@ public class InputController : MonoBehaviour
     {
         float verticalVelocity = 0;
 
-        if (m_isJumping)
+        if (!m_isJumping)
         {
-            if (m_grappleController.IsGrappling)
+            return verticalVelocity;
+        }
+
+        if (m_grappleController.IsGrappling)
+        {
+            m_grappleController.Release();
+            m_extraJumps = m_maxExtraJumps;
+            return HandleJump(m_jumpHeight);
+        }
+
+        if (m_isWallRunning)
+        {
+            m_wallJumpVelocity = m_wallNormal * m_wallJumpSideForce;
+            m_extraJumps = m_maxExtraJumps;
+
+            // End the wall run and briefly prevent re-latching.
+            m_isWallRunning = false;
+            m_wallGraceTimer = 0f;
+            m_wallLockoutTimer = m_wallJumpLockoutTime;
+
+            if (m_staminaManager.CanUseAbility(Ability.WALL_JUMP))
             {
-                m_grappleController.Release();
-                m_extraJumps = m_maxExtraJumps;
-                return HandleJump(m_jumpHeight);
+                return HandleJump(m_wallJumpHeight);
             }
 
-            if (m_isWallRunning)
-            {
-                m_wallJumpVelocity = m_wallNormal * m_wallJumpSideForce;
-                m_extraJumps = m_maxExtraJumps;
-
-                // End the wall run and briefly prevent re-latching.
-                m_isWallRunning = false;
-                m_wallGraceTimer = 0f;
-                m_wallLockoutTimer = m_wallJumpLockoutTime;
-
-                if (m_staminaManager.CanUseAbility(Ability.WALL_JUMP))
-                {
-                    return HandleJump(m_wallJumpHeight);
-                }
-
-            }
-            else if ((m_firstPersonController.IsGrounded || m_coyoteTimer > 0f) && m_staminaManager.CanUseAbility(Ability.JUMP))
-            {
-                verticalVelocity = HandleJump(m_jumpHeight);
-            }
-            // Don't allow double jump unless we have the stamina.
-            else if (m_extraJumps > 0 && m_staminaManager.CanUseAbility(Ability.DOUBLE_JUMP))
-            {
-                verticalVelocity = HandleJump(m_extraJumpHeight);
-                m_extraJumps--;
-            }
+        }
+        else if ((m_firstPersonController.IsGrounded || m_coyoteTimer > 0f) && m_staminaManager.CanUseAbility(Ability.JUMP))
+        {
+            verticalVelocity = HandleJump(m_jumpHeight);
+        }
+        // Don't allow double jump unless we have the stamina.
+        else if (m_extraJumps > 0 && m_staminaManager.CanUseAbility(Ability.DOUBLE_JUMP))
+        {
+            verticalVelocity = HandleJump(m_extraJumpHeight);
+            m_extraJumps--;
         }
 
         return verticalVelocity;
@@ -440,7 +440,8 @@ public class InputController : MonoBehaviour
         bool onSlope = m_firstPersonController.IsGrounded
                        && Vector3.Angle(m_firstPersonController.GroundNormal, Vector3.up) > 5f;
         bool isRunning = m_isSprintToggled && m_moveInput.y > 0f;
-        bool canSlide = move.sqrMagnitude > 0f && (onSlope || isRunning);
+        bool canSlide = move.sqrMagnitude > 0f && (onSlope || isRunning)
+            && !m_firstPersonController.IsStuckCrouched;
 
         if ((m_isSlideToggled && canSlide) || autoSlide)
         {
@@ -467,9 +468,11 @@ public class InputController : MonoBehaviour
         else
         {
             m_currentSlideMultiplier = m_slideMultiplier;
-            m_movementRequest.IsSliding = m_isSlideToggled;
 
-            if (m_isSlideToggled)
+            bool crouching = m_isSlideToggled || m_firstPersonController.IsStuckCrouched;
+            m_movementRequest.IsSliding = crouching;
+
+            if (crouching)
             {
                 return move * (m_moveSpeed * m_crouchMultiplier);
             }
@@ -481,7 +484,6 @@ public class InputController : MonoBehaviour
             {
                 // Turn off sprinting if we don't have the stamina to sprint.
                 if (m_isSprintToggled && !m_staminaManager.CanUseAbility(Ability.RUN)) {
-                    Debug.Log("Sprint turned off because stamina was too low.");
                     m_isSprintToggled = false;
                 }
 
@@ -545,7 +547,6 @@ public class InputController : MonoBehaviour
     {
         m_sprintUsesToggle = useToggle;
         m_isSprintToggled = false;
-        PlayerPrefs.SetInt("SprintToggle", useToggle ? 1 : 0);
     }
 
     /// <summary>
@@ -601,8 +602,6 @@ public class InputController : MonoBehaviour
         m_slideUsesToggle = useToggle;
         m_isSlideToggled = false;
         m_currentSlideMultiplier = m_slideMultiplier;
-        PlayerPrefs.SetInt("SlideToggle", useToggle ? 1 : 0);
-
     }
 
     public void OnInteract(InputAction.CallbackContext value)
