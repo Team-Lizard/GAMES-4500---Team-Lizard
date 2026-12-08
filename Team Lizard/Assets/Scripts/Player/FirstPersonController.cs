@@ -99,6 +99,7 @@ public class FirstPersonController : MonoBehaviour
     private CharacterController m_characterController;
     private ObstacleSensor m_obstacleSensor;
 
+    private float m_defaultGravity;
     private float m_verticalVelocity;
     private float m_pitch = 0f;
     private Vector3 m_horizontalVelocity;
@@ -138,6 +139,11 @@ public class FirstPersonController : MonoBehaviour
     /// </summary>
     public float GravityMagnitude => Mathf.Abs(m_gravity);
 
+    /// <summary>
+    /// True when crouched with a ceiling too low to stand.
+    /// </summary>
+    public bool IsStuckCrouched => m_isCrouched && !CanStand();
+
     private void Awake()
     {
         m_characterController = gameObject.GetComponent<CharacterController>();
@@ -150,6 +156,8 @@ public class FirstPersonController : MonoBehaviour
 
         // empty action initialization
         m_interactableAction = new Action(() => { });
+
+        m_defaultGravity = m_gravity;
     }
 
     /// <summary>
@@ -199,7 +207,7 @@ public class FirstPersonController : MonoBehaviour
         // If player wants to jump, override vertical velocity.
         if (desired.y != 0)
         {
-            m_verticalVelocity = desired.y * Mathf.Sqrt(-1*m_gravity);
+            m_verticalVelocity = desired.y * Mathf.Sqrt(-1*m_gravity * (m_defaultGravity/m_gravity));
             m_jumpEvent.Post(gameObject);
         }
         if (m_verticalVelocity > 0 && m_obstacleSensor.ObstacleInDir(transform.up, m_headCollisionDistance))

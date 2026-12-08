@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: b1ad348af8562734eb9002c5eb8e1562, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b1ad348af8562734eb9002c5eb8e1562, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b1ad348af8562734eb9002c5eb8e1562, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: b1ad348af8562734eb9002c5eb8e1562, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.328257
       objectReference: {fileID: 0}
@@ -70,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 107e7e55ffe853b43b19f3b86214487e, type: 2}
     - target: {fileID: 919132149155446097, guid: b1ad348af8562734eb9002c5eb8e1562, type: 3}
       propertyPath: m_Name
-      value: CS_SpacesuitBriefcase
+      value: PF_SpacesuitBriefcase
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
