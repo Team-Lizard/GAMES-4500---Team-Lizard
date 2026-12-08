@@ -2164,35 +2164,12 @@ PrefabInstance:
       objectReference: {fileID: 2097107901}
     - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
       propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
-      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
       propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2045134000}
-    - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
-      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 2045134004}
-    - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
-      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
-      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: OnPause
-      objectReference: {fileID: 0}
-    - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
-      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: Menus.SettingsMenu, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 3802814054175529063, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
-      propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4614795970324628052, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
       propertyPath: m_LocalPosition.x

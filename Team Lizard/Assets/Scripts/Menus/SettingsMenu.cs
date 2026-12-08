@@ -1,11 +1,10 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Menus
 {
-    public class SettingsMenu: MonoBehaviour
+    public class SettingsMenu : MonoBehaviour
     {
 
         [SerializeField]
@@ -19,7 +18,6 @@ namespace Menus
         private MonoBehaviour m_debugMenu;
         private MonoBehaviour m_optionsMenu;
 
-        private PanelRenderer m_panelRenderer;
         private VisualElement m_submenuContainer;
 
         private Action m_backButtonCallback;
@@ -29,20 +27,16 @@ namespace Menus
         /// </summary>
         private void Awake()
         {
-            m_panelRenderer = GetComponent<PanelRenderer>();
             m_inputBindingsMenu = GetComponent<InputBindingsMenu>();
             m_debugMenu = GetComponent<DebugMenu>();
             m_optionsMenu = GetComponent<OptionsMenu>();
-
-            m_panelRenderer.RegisterUIReloadCallback(OnUIReload);
         }
 
         /// <summary>
-        /// called whenever the UI is reloaded, sets up button callbacks to load submenus
+        /// Sets up button callbacks to load submenus in the settings UI.
         /// </summary>
-        /// <param name="panelRenderer"> the MonoBehaviour containing this script </param>
         /// <param name="root"> this UI's root node </param>
-        private void OnUIReload(PanelRenderer panelRenderer, VisualElement root)
+        private void SetupSettingsUI(VisualElement root)
         {
             m_submenuContainer = root.Q<VisualElement>("SubmenuContainer");
 
@@ -74,14 +68,14 @@ namespace Menus
 
             if (submenu == null)
             {
-                Debug.LogError("PauseMenu submenu is not assigned or does not implement ISubMenu.");
+                Debug.LogError("SettingsMenu submenu is not assigned or does not implement ISubMenu.");
                 return;
             }
 
             VisualTreeAsset submenuAsset = submenu.GetVisualTreeAsset();
             if (submenuAsset == null)
             {
-                Debug.LogError("PauseMenu submenu does not have a UXML asset assigned.");
+                Debug.LogError("SettingsMenu submenu does not have a UXML asset assigned.");
                 return;
             }
 
@@ -93,34 +87,47 @@ namespace Menus
         }
 
         /// <summary>
-        /// places this menu inside the panel renderer
+        /// Opens the settings menu inside the supplied UI root.
         /// </summary>
-        /// <param name="panelRenderer"> the panel renderer this UI is being placed in </param>
-        /// <param name="root"> the root element of the panel renderer </param>
-        /// <param name="backButtonCallback"> what should happen when we leave this menu (open another menu, close the menu, etc) </param>
-        public void LoadMenuUI(PanelRenderer panelRenderer, VisualElement root, Action<PanelRenderer, VisualElement> backButtonCallback)
+        /// <param name="root"> the root element that will contain the settings menu </param>
+        /// <param name="backButtonCallback"> what should happen when the settings menu is closed </param>
+        public void Open(VisualElement root, Action backButtonCallback)
         {
-            m_panelRenderer = panelRenderer;
-            m_menuUI.CloneTree(root);
-
-            OnUIReload(panelRenderer, root);
-
-            m_backButtonCallback = () => backButtonCallback(panelRenderer, root);
-            root.Q<Button>("BackButton").clicked += m_backButtonCallback;
-        }
-
-        /// <summary>
-        /// called whenever the pause button (Esc key) is pressed
-        /// </summary>
-        /// <param name="value"> metadata for the input action </param>
-        public void OnPause(InputAction.CallbackContext value)
-        {
-            if (!value.performed)
+            if (root == null)
             {
+                Debug.LogError("Cannot open the settings menu without a UI root.");
                 return;
             }
 
-            m_backButtonCallback?.Invoke();
+            if (m_menuUI == null)
+            {
+                Debug.LogError("Settings menu does not have a UXML asset assigned.");
+                return;
+            }
+
+            m_backButtonCallback = backButtonCallback;
+            root.Clear();
+            m_menuUI.CloneTree(root);
+            SetupSettingsUI(root);
+
+            Button backButton = root.Q<Button>("BackButton");
+            if (backButton == null)
+            {
+                Debug.LogError("Settings menu UXML does not contain a BackButton.");
+                return;
+            }
+
+            backButton.clicked += Close;
+        }
+
+        /// <summary>
+        /// Closes the settings menu by invoking the callback supplied to Open.
+        /// </summary>
+        public void Close()
+        {
+            Action backButtonCallback = m_backButtonCallback;
+            m_backButtonCallback = null;
+            backButtonCallback?.Invoke();
         }
     }
 }
