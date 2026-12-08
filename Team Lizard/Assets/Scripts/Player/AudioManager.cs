@@ -23,6 +23,7 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Pink Noise")]
     public AK.Wwise.Event m_pinkNoise;
 
+
     private void Awake()
     {
         m_pinkNoise.Post(gameObject);
@@ -49,6 +50,10 @@ public class AudioManager : MonoBehaviour
     public void PlaySlide()
     {
         m_slidingEvent.Post(gameObject);
+    }
+    public void StopSlide()
+    {
+        m_slidingEvent.Stop(gameObject);
     }
     public void PlayLanding()
     {

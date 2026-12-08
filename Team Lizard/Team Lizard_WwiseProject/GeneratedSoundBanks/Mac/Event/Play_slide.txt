@@ -1,0 +1,3 @@
+Event	ID	Name			Wwise Object Path	Notes
+	3715669161	Play_slide			\Default Work Unit\Play_slide	
+

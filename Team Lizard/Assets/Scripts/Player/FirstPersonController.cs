@@ -107,7 +107,10 @@ public class FirstPersonController : MonoBehaviour
     private bool m_isCrouched = false;
     private bool m_isGrappling = false;
     private bool m_snappedLastFrame;
-
+    private float m_stepTimer;
+    private float m_stepmaxtime = 1.8f;
+    private float m_WallStepMaxTime = 1f;
+    private float m_wallRunTimerStep = 0f;//for sound
     // item-specific data
     private MovingPlatform m_currentPlatform;
     private Vector3 m_windDisplacement;
@@ -201,7 +204,7 @@ public class FirstPersonController : MonoBehaviour
         if (desired.y != 0)
         {
             m_verticalVelocity = desired.y * Mathf.Sqrt(-1*m_gravity * (m_defaultGravity/m_gravity));
-            m_jumpEvent.Post(gameObject);
+            m_audioManager.PlayJump();
         }
         if (m_verticalVelocity > 0 && m_obstacleSensor.ObstacleInDir(transform.up, m_headCollisionDistance))
         {
@@ -230,6 +233,9 @@ public class FirstPersonController : MonoBehaviour
         {
             m_snappedLastFrame = TrySnap();
         }
+
+        if (!wasGrounded && m_characterController.isGrounded) //Play Landing when the player hits the floor.
+            m_audioManager.PlayLanding();
 
         UpdateGroundNormal();
 
@@ -262,10 +268,19 @@ public class FirstPersonController : MonoBehaviour
             }
 
             m_wallRunTimer += Time.deltaTime;
+            m_wallRunTimerStep += Time.deltaTime;// to be used for step sound
+
 
             // 0 during the hang, then ramps up to the wall-run multiplier.
             float wallRunProgress = Mathf.InverseLerp(m_wallRunHangTime, m_wallRunHangTime + m_wallRunSlideRampTime, m_wallRunTimer);
             gravity = m_gravity * Mathf.Lerp(0f, m_wallRunGravityMultiplier, wallRunProgress);
+
+            // play step sound code for the wall running
+            if (m_wallRunTimerStep > m_WallStepMaxTime / m_horizontalVelocity.magnitude)
+            {
+                m_audioManager.PlayWallRun();
+                m_wallRunTimerStep = 0;
+            }
         }
         m_wasWallRunning = isWallRunning;
 
@@ -276,6 +291,7 @@ public class FirstPersonController : MonoBehaviour
             // Player needs to be pressed into the ground for isGrounded to work correctly.
             m_verticalVelocity = m_gravity * Time.deltaTime;
         }
+
         else
         {
             // Player is not on ground, accelerate downwards.
@@ -294,11 +310,25 @@ public class FirstPersonController : MonoBehaviour
     {
         bool hasInput = target.sqrMagnitude > m_movementThreshold;
         float dt = Time.deltaTime;
-        
+
         if (IsGrounded && !m_isGrappling)
         {
             float rate = hasInput ? m_groundAcceleration : m_groundFriction;
             m_horizontalVelocity = Vector3.MoveTowards(m_horizontalVelocity, target, rate * dt);
+
+            if (hasInput)
+            {
+                m_stepTimer += dt;
+            }
+
+            //// play step sound code
+            if (m_stepTimer > m_stepmaxtime / m_horizontalVelocity.magnitude)
+            {
+                m_audioManager.PlayPlayerFootstep();
+                m_stepTimer = 0;
+                Console.WriteLine(m_stepTimer);
+            }
+
         }
         else if (hasInput)
         {
@@ -313,7 +343,7 @@ public class FirstPersonController : MonoBehaviour
         {
             // This is separate because we don't need to clamp our velocity as we move towards zero.
             m_horizontalVelocity = Vector3.MoveTowards(m_horizontalVelocity, Vector3.zero, m_airFriction * dt);
-        }
+        } 
     }
 
     /// <summary>
@@ -353,8 +383,20 @@ public class FirstPersonController : MonoBehaviour
     {
         bool shouldCrouch = isSliding || (m_isCrouched && !CanStand());
 
-        // If sliding or under a short roof, do not get up.
-        m_isCrouched = shouldCrouch;
+        if (!m_isCrouched && isSliding) // Play sliding sound
+        {
+            m_audioManager.PlaySlide();
+        }
+        else if (!isSliding) //Stop the sound when no longer sliding
+        {
+            m_audioManager.StopSlide();
+        }
+
+
+            // If sliding or under a short roof, do not get up.
+            m_isCrouched = shouldCrouch;
+
+        
 
         float targetHeight = m_isCrouched ? m_standHeight * m_slideHeight : m_standHeight;
         m_characterController.height = targetHeight;
