@@ -270,8 +270,6 @@ public class InputController : MonoBehaviour
                           && m_moveInput.y >= m_wallRunMinForwardInput
                           && m_wallLockoutTimer <= 0f;
 
-
-
         if (canWallRun)
         {
             WallHitInfo wall = m_parkourManager.CheckWall(m_wallNormal);
@@ -398,7 +396,6 @@ public class InputController : MonoBehaviour
                 verticalVelocity = HandleJump(m_extraJumpHeight);
                 m_extraJumps--;
             }
-        }
 
         return verticalVelocity;
     }
@@ -486,7 +483,6 @@ public class InputController : MonoBehaviour
             {
                 // Turn off sprinting if we don't have the stamina to sprint.
                 if (m_isSprintToggled && !m_staminaManager.CanUseAbility(Ability.RUN)) {
-                    Debug.Log("Sprint turned off because stamina was too low.");
                     m_isSprintToggled = false;
                 }
 
