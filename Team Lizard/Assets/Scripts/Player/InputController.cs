@@ -89,9 +89,14 @@ public class InputController : MonoBehaviour
         [SerializeField]
         [Tooltip("How fast slide decays.")]
         private float m_slideDecay = 1.8f;
+
         [SerializeField]
         [Tooltip("How much player input can steer an auto slide, as a percentage. If 1, player can do what they want on auto slide surface. If 0, they are forced in that direction.")]
         private float m_autoSlideSteering = 0.3f;
+
+        [SerializeField]
+        [Tooltip("Speed multiplier while crouch walking.")]
+        private float m_crouchMultiplier = 0.5f;
 
     [Header("Wall Running")]
         [SerializeField]
@@ -431,7 +436,13 @@ public class InputController : MonoBehaviour
 
         // Make sure diagonal movement isn't faster than unidirectional movement.
         move = Vector3.ClampMagnitude(move, 1f);
-        if (m_isSlideToggled || autoSlide)
+
+        bool onSlope = m_firstPersonController.IsGrounded
+                       && Vector3.Angle(m_firstPersonController.GroundNormal, Vector3.up) > 5f;
+        bool isRunning = m_isSprintToggled && m_moveInput.y > 0f;
+        bool canSlide = move.sqrMagnitude > 0f && (onSlope || isRunning);
+
+        if ((m_isSlideToggled && canSlide) || autoSlide)
         {
             m_movementRequest.IsSliding = true;
 
@@ -455,7 +466,14 @@ public class InputController : MonoBehaviour
         }
         else
         {
-            m_movementRequest.IsSliding = false;
+            m_currentSlideMultiplier = m_slideMultiplier;
+            m_movementRequest.IsSliding = m_isSlideToggled;
+
+            if (m_isSlideToggled)
+            {
+                return move * (m_moveSpeed * m_crouchMultiplier);
+            }
+
             float forwardAmount = Vector3.Dot(move, transform.forward);
 
             // We should only apply a sprint boost to forward momentum.

@@ -1,13 +1,23 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEditor.EditorTools;
 
 namespace Interactable
 {   /// <summary>
     /// This is a class of GameObjects that holds an interaction collider
     /// </summary>
-    public abstract class Interactable : MonoBehaviour
+    public abstract class Interactable : MonoBehaviour, IDescribedComponent
     {
+        // Instance description that appears in references to this script.
+        [SerializeField]
+        [ComponentDescription]
+        private string m_instanceDescription;
+        public string InstanceDescription => m_instanceDescription;
+
+        [SerializeField]
+        [Tooltip("Whether the trigger can activate at all.")]
+        protected bool m_isEnabled = true;
 
         [SerializeField]
         [Tooltip("Whether the trigger area can be activated more than once.")]
@@ -24,7 +34,7 @@ namespace Interactable
         protected List<MonoBehaviour> m_resultObjects;
 
         private bool m_hasActivated;
-        private float m_lastPressedTime;
+        private float m_lastActivatedTime;
 
         protected virtual void Awake()
         {
@@ -74,7 +84,7 @@ namespace Interactable
 
         protected virtual bool CanBeActivated()
         {
-            bool cooldownPassed = m_canReactivate && (Time.time - m_lastPressedTime < m_cooldown);
+            bool cooldownPassed = m_canReactivate && (Time.time - m_lastActivatedTime < m_cooldown);
 
             bool conditionMet = true;
             if (m_conditions.Count > 0)
@@ -87,13 +97,13 @@ namespace Interactable
                     }
                 }
             }
-            return !(m_hasActivated && (!m_canReactivate || cooldownPassed)) && conditionMet;
+            return m_isEnabled && !(m_hasActivated && (!m_canReactivate || cooldownPassed)) && conditionMet;
         }
 
         protected virtual void SetActivatedState()
         {
             m_hasActivated = true;
-            m_lastPressedTime = Time.time;
+            m_lastActivatedTime = Time.time;
         }
         
         /// <summary>
@@ -120,11 +130,37 @@ namespace Interactable
                 if (resultObject is IInteractableTarget target)
                 {
                     target.OnActivate();
-                    return;
+                } else
+                {
+                    Debug.Log(" resultObject is not implementing IInteractableTarget.cs");
                 }
 
-                Debug.Log(" resultObject is not implementing IInteractableTarget.cs");
+                
             }
+        }
+
+        public void SetEnabled(bool isEnabled)
+        {
+            m_isEnabled = isEnabled;
+
+            if(isEnabled) 
+            {
+                OnCanActivate();
+            }
+            else 
+            {
+                OnCantActivate();
+            }
+        }
+
+        protected virtual void OnCanActivate()
+        {
+            return;
+        }
+
+        protected virtual void OnCantActivate()
+        {
+            return;
         }
     }
 
