@@ -547,7 +547,6 @@ public class InputController : MonoBehaviour
     {
         m_sprintUsesToggle = useToggle;
         m_isSprintToggled = false;
-        PlayerPrefs.SetInt("SprintToggle", useToggle ? 1 : 0);
     }
 
     /// <summary>
@@ -603,8 +602,6 @@ public class InputController : MonoBehaviour
         m_slideUsesToggle = useToggle;
         m_isSlideToggled = false;
         m_currentSlideMultiplier = m_slideMultiplier;
-        PlayerPrefs.SetInt("SlideToggle", useToggle ? 1 : 0);
-
     }
 
     public void OnInteract(InputAction.CallbackContext value)
