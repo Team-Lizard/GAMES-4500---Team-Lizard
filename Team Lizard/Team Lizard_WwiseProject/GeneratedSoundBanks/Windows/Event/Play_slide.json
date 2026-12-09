@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Windows",
+  "BasePlatform": "Windows",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "3715669161",
+    "Type": "Event",
+    "GUID": "{F3649D5B-20EB-45A8-B80D-01E998DB034D}",
+    "Language": "SFX",
+    "Hash": "{5C423129-6CF2-3007-888F-EDDE1D841C52}",
+    "ObjectPath": "Play_slide",
+    "ShortName": "Play_slide",
+    "Path": "Event/Play_slide.bnk",
+    "Media": [
+     {
+      "Id": "20235359",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Loose",
+      "ShortName": "slide.wav",
+      "Path": "Media/20235359.wem",
+      "CachePath": "EB/{EB4E9006-57A5-2FFB-55B2-53D96B3E53A0}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "3715669161",
+      "Name": "Play_slide",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_slide",
+      "GUID": "{F3649D5B-20EB-45A8-B80D-01E998DB034D}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.47949",
+      "DurationMax": "1.47949",
+      "MediaRefs": [
+       {
+        "Id": "20235359"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{C99DD005-2CCA-5D5C-0EBD-7F0A16028952}"
+ }
+}
