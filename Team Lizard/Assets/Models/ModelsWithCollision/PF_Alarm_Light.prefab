@@ -196,7 +196,20 @@ PrefabInstance:
       value: PF_Alarm_Light
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7887587906704532359, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 3672548509089925874, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 9157943139577863650, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 4373755574485294491, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 6562889748348933850, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 2040542448765327740, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 1507767883509144192, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 3779745573541866595, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: -3957782524123411102, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 1556236703529170140, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: -361281239471929903, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: 1683499191303609803, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
+    - {fileID: -8418885108249170206, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: f6f0abe11a62640499c38a99b6020236, type: 3}
       insertIndex: -1
