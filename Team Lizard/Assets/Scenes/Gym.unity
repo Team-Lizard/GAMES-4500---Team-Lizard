@@ -2170,7 +2170,6 @@ PrefabInstance:
       propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2045134000}
-      objectReference: {fileID: 0}
     - target: {fileID: 4614795970324628052, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 50.4413
@@ -6283,6 +6282,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 65e96e89867ee354d86f8bbac243f97c, type: 3}
+--- !u!1001 &1880499566
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3464124446680213094, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_Name
+      value: CS_Checkpoint
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 30.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5177
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.67
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4276408055197777116, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2749b4e5ee94a41288851f03192d2002, type: 3}
 --- !u!1 &1887980552
 GameObject:
   m_ObjectHideFlags: 0
@@ -6415,7 +6471,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.83
+      value: 1.497
       objectReference: {fileID: 0}
     - target: {fileID: 1010044815774339986, guid: b289b7ea638eedf43868c6e76b7c1986, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6482,17 +6538,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Menus.PauseMenu
   m_playerObject: {fileID: 2097107920}
   m_menuUI: {fileID: 9197481963319205126, guid: cb15c3221c1f6a744baaaab8835b9daa, type: 3}
---- !u!114 &2045134004 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2703727010440317695, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
-  m_PrefabInstance: {fileID: 723968488}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2045133992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6689fc03aab4ed0b91d9b22c948072f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Menus.PauseMenu
+  m_settingsMenu: {fileID: 0}
 --- !u!1 &2097107885 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8985268930540334528, guid: 55d28c6e4ca51ab49aa8d59553278bef, type: 3}
@@ -12048,3 +12094,4 @@ SceneRoots:
   - {fileID: 3911627551567853998}
   - {fileID: 5862862269189212645}
   - {fileID: 3409348946153632222}
+  - {fileID: 1880499566}
