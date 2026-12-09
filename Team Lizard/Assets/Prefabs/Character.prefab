@@ -540,6 +540,7 @@ GameObject:
   - component: {fileID: 835345651437489632}
   - component: {fileID: 1620599974332339951}
   - component: {fileID: 117364062440373213}
+  - component: {fileID: -6613215842655148687}
   m_Layer: 0
   m_Name: Character
   m_TagString: Player
@@ -842,10 +843,6 @@ MonoBehaviour:
   m_wallRunHangTime: 0.7
   m_wallRunSlideRampTime: 0.5
   m_headCollisionDistance: 1.6
-  m_jumpEvent:
-    idInternal: 0
-    valueGuidInternal: 
-    WwiseObjectReference: {fileID: 0}
   m_snapDistance: 0.3
 --- !u!114 &1007179577998851822
 MonoBehaviour:
@@ -1122,3 +1119,43 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStateManager
   m_startingHealth: 3
+--- !u!114 &-6613215842655148687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8985268930540334528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f0e4e1ea9a2e0c429e4050f57244f75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  m_playerFootstepEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: ef8158c8804f0f84bbacd7a9809142b9, type: 2}
+  m_robotFootstepEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 8ba98bc7ff3345345b3ee68d1f804f9e, type: 2}
+  m_jumpEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 77d85689dd98e824fa39c82bde3dafba, type: 2}
+  m_landingEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 739128c4961f3d349940c1640e0e17fc, type: 2}
+  m_wallRunFootstepEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: ef8158c8804f0f84bbacd7a9809142b9, type: 2}
+  m_slidingEvent:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 11400000, guid: 1295f9b524c60e4498a37093631c429b, type: 2}
+  m_pinkNoise:
+    idInternal: 0
+    valueGuidInternal: 
+    WwiseObjectReference: {fileID: 0}
