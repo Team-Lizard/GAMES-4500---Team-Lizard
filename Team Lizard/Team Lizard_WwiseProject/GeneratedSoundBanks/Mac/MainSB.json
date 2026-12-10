@@ -10,18 +10,42 @@
     "Type": "User",
     "GUID": "{CD3D6455-DCC1-4237-9C61-032794AC3DF0}",
     "Language": "SFX",
-    "Hash": "{CCDBA1C3-3E82-5619-72DC-D6A1E79C46B4}",
+    "Hash": "{8BC5ED36-39C1-EB80-30AF-822494FAE88A}",
     "ObjectPath": "\\SoundBanks\\Default Work Unit\\MainSB",
     "ShortName": "MainSB",
     "Path": "MainSB.bnk",
     "Media": [
      {
-      "Id": "274940980",
+      "Id": "94548531",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "Steps2.wav",
-      "CachePath": "52/{52072137-7B25-C395-29C3-BB8DB573FF43}.wem"
+      "ShortName": "Step Spaceship 2.wav",
+      "CachePath": "8A/{8A982C6F-4E28-5792-B6E3-3134A3A6DD49}.wem"
+     },
+     {
+      "Id": "119661574",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Step Spaceship 2.wav",
+      "CachePath": "CF/{CF7AFC47-79F3-06E2-770F-F3207C025134}.wem"
+     },
+     {
+      "Id": "249031964",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "jumpscare 1.wav",
+      "CachePath": "4D/{4D8F2747-B9D3-E3F4-45FB-1A861ADB22FB}.wem"
+     },
+     {
+      "Id": "308392886",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "pink noise 1.wav",
+      "CachePath": "8D/{8D3B9B6E-31D3-EFD4-E51C-3DC673EED88B}.wem"
      },
      {
       "Id": "375308905",
@@ -32,12 +56,28 @@
       "CachePath": "25/{25E12934-2E7A-DE8D-AF2B-C2560DF6EE02}.wem"
      },
      {
-      "Id": "375769755",
+      "Id": "479873862",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "Steps1.wav",
-      "CachePath": "FA/{FACF3EBE-7E8D-6549-FEFD-BDD8221AEDA1}.wem"
+      "ShortName": "Jump.wav",
+      "CachePath": "E8/{E8536154-ECAA-AF07-6FC7-C54EA9CBA473}.wem"
+     },
+     {
+      "Id": "525043355",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Step Spaceship 1.wav",
+      "CachePath": "38/{38DD9CF1-0A5B-E831-B49C-AA28430DC81E}.wem"
+     },
+     {
+      "Id": "571160839",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Steps Spaceship.wav",
+      "CachePath": "BE/{BEAE5813-A617-1998-FC79-E59E8BD0DF8E}.wem"
      },
      {
       "Id": "584248227",
@@ -48,29 +88,111 @@
       "CachePath": "92/{9201488C-0EA3-ABCB-73F4-A78C5F2453F2}.wem"
      },
      {
-      "Id": "858705555",
+      "Id": "617905643",
       "Language": "SFX",
       "Streaming": "false",
       "Location": "Memory",
-      "ShortName": "Steps3.wav",
-      "CachePath": "DC/{DCD64649-83B7-555F-5675-59BE62CB2689}.wem"
+      "ShortName": "Step Spaceship 1.wav",
+      "CachePath": "E5/{E540E5DD-9A84-9E0B-6AC2-F7F9C2D43FB1}.wem"
+     },
+     {
+      "Id": "670931721",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Robot Step 1.wav",
+      "CachePath": "AB/{AB5C6BA4-E1A5-7B07-7E6C-3A8ACB20B975}.wem"
+     },
+     {
+      "Id": "868706948",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Robot Step 2.wav",
+      "CachePath": "C9/{C964354B-EA87-4956-64A4-6D417069AC5B}.wem"
+     },
+     {
+      "Id": "932940939",
+      "Language": "SFX",
+      "Streaming": "false",
+      "Location": "Memory",
+      "ShortName": "Step Spaceship 3.wav",
+      "CachePath": "8A/{8AB6B09E-7300-8322-D0C7-60BCA39236A7}.wem"
      }
     ],
     "Events": [
+     {
+      "Id": "3689126666",
+      "Name": "Play_Jump",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Jump",
+      "GUID": "{7DE90E12-5EA1-46CC-805E-351CD53D0DD3}",
+      "DurationType": "OneShot",
+      "DurationMin": "1.54617",
+      "DurationMax": "1.54617",
+      "MediaRefs": [
+       {
+        "Id": "479873862"
+       }
+      ]
+     },
+     {
+      "Id": "98494370",
+      "Name": "Play_jumpscare_1",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_jumpscare_1",
+      "GUID": "{B91F81FE-A8F0-4A69-A9CA-11D78A9177EE}",
+      "DurationType": "OneShot",
+      "DurationMin": "15.793265",
+      "DurationMax": "15.793265",
+      "MediaRefs": [
+       {
+        "Id": "249031964"
+       }
+      ]
+     },
      {
       "Id": "2323405115",
       "Name": "Play_Landing",
       "ObjectPath": "\\Events\\Default Work Unit\\Landing\\Play_Landing",
       "GUID": "{0CCFF376-2940-4881-BF0C-7EFC7B921DB4}",
       "DurationType": "OneShot",
-      "DurationMin": "0.3317",
-      "DurationMax": "0.3317",
+      "DurationMin": "13.9538555",
+      "DurationMax": "13.9538555",
       "MediaRefs": [
        {
-        "Id": "274940980"
+        "Id": "94548531"
        },
        {
-        "Id": "375769755"
+        "Id": "525043355"
+       }
+      ]
+     },
+     {
+      "Id": "1633205429",
+      "Name": "Play_pink_noise_1",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_pink_noise_1",
+      "GUID": "{B1EF733A-87D9-4B06-B742-034E40AC24DB}",
+      "Color": "23",
+      "DurationType": "Infinite",
+      "MediaRefs": [
+       {
+        "Id": "308392886"
+       }
+      ]
+     },
+     {
+      "Id": "3366315710",
+      "Name": "Play_Robot_Steps",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Robot_Steps",
+      "GUID": "{BA842FA1-D5FD-4028-B48E-315509EBF9FE}",
+      "DurationType": "OneShot",
+      "DurationMin": "2.8701813",
+      "DurationMax": "3.1250114",
+      "MediaRefs": [
+       {
+        "Id": "670931721"
+       },
+       {
+        "Id": "868706948"
        }
       ]
      },
@@ -81,17 +203,20 @@
       "GUID": "{B25E7231-474D-482D-8C2A-15E7D649C0FC}",
       "MaxAttenuation": "20",
       "DurationType": "OneShot",
-      "DurationMin": "0.18481922",
-      "DurationMax": "0.37773618",
+      "DurationMin": "0.366846",
+      "DurationMax": "0.634328",
       "MediaRefs": [
        {
-        "Id": "274940980"
+        "Id": "119661574"
        },
        {
-        "Id": "375769755"
+        "Id": "571160839"
        },
        {
-        "Id": "858705555"
+        "Id": "617905643"
+       },
+       {
+        "Id": "932940939"
        }
       ]
      },
@@ -126,6 +251,6 @@
     ]
    }
   ],
-  "FileHash": "{F8E3053B-F753-17C1-2E0F-1FCA653C27D0}"
+  "FileHash": "{9918131A-A3B5-6B64-D834-950C26CFE967}"
  }
 }

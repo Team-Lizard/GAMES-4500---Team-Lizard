@@ -43,7 +43,7 @@ namespace Menus
         private void Awake()
         {
             m_panelRenderer = GetComponent<PanelRenderer>();
-            m_playerInput = m_playerObject.GetComponent<PlayerInput>();
+            m_playerInput = m_playerObject?.GetComponent<PlayerInput>();
 
             if (m_settingsMenu == null)
             {
