@@ -44986,6 +44986,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c21e199301b1c4b43ad8d30e94982b4f, type: 3}
+--- !u!114 &1623642237 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2703727010440317695, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
+  m_PrefabInstance: {fileID: 1744416070}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6689fc03aab4ed0b91d9b22c948072f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Menus.SettingsMenu
 --- !u!1001 &1625101058
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48121,6 +48132,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6000000000000000002, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
+      propertyPath: m_playerObject
+      value: 
+      objectReference: {fileID: 1837837509}
+    - target: {fileID: 7276463835206385441, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
+      propertyPath: m_playerObject
+      value: 
+      objectReference: {fileID: 1837837508}
+    - target: {fileID: 7276463835206385441, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
+      propertyPath: m_settingsMenu
+      value: 
+      objectReference: {fileID: 1623642237}
+    - target: {fileID: 7749228471309054515, guid: 2085b81fc99fa5c4dac6862e2b3c821c, type: 3}
+      propertyPath: m_playerObject
+      value: 
+      objectReference: {fileID: 1837837509}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51315,6 +51342,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
   m_spawnPoint: {fileID: 0}
+--- !u!114 &1837837508 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6610288824303935535, guid: 55d28c6e4ca51ab49aa8d59553278bef, type: 3}
+  m_PrefabInstance: {fileID: 1560605813}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837837496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067b705f339e6ea4fbccc4eb75011a76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FirstPersonController
+--- !u!114 &1837837509 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7380285322809941162, guid: 55d28c6e4ca51ab49aa8d59553278bef, type: 3}
+  m_PrefabInstance: {fileID: 1560605813}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1837837496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
 --- !u!1 &1838979288
 GameObject:
   m_ObjectHideFlags: 0
