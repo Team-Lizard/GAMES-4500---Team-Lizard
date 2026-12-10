@@ -8,6 +8,7 @@ public class SoundTriggerScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             soundEvent.Post(gameObject);
+            Destroy(gameObject);
         }
     }
 }

@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: cbea534e727eb4f05b65f187523d84f3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.432093
+      value: -33.265373
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cbea534e727eb4f05b65f187523d84f3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.51769984
+      value: 3.8149915
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cbea534e727eb4f05b65f187523d84f3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -13.301805
+      value: 16.777092
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: cbea534e727eb4f05b65f187523d84f3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -48,9 +48,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: cbea534e727eb4f05b65f187523d84f3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 142851cd691084398921d43bf5f2ce58, type: 2}
     - target: {fileID: 919132149155446097, guid: cbea534e727eb4f05b65f187523d84f3, type: 3}
       propertyPath: m_Name
-      value: CAP_FanCasing
+      value: PF_FanCasing
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -113,6 +117,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: ad824128df2b3408393230526ce84584, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 860e73ef4dd9e42279ecfa879434cb0e, type: 2}
     - target: {fileID: 919132149155446097, guid: ad824128df2b3408393230526ce84584, type: 3}
       propertyPath: m_Name
       value: CAP_FanBlades

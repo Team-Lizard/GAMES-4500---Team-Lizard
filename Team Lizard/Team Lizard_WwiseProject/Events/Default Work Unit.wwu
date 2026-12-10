@@ -43,7 +43,7 @@
 								<Action Name="" ID="{891F5E83-883E-497D-8F1B-527F6FA740CD}" ShortID="990888107">
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Steps1" ID="{BFD084A7-7495-4935-93D6-10A9E68009E3}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
+											<ObjectRef Name="Step Spaceship 1" ID="{F934F1C7-36B3-41D2-A151-475B54A23273}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -53,7 +53,7 @@
 									</PropertyList>
 									<ReferenceList>
 										<Reference Name="Target">
-											<ObjectRef Name="Steps2" ID="{8340E723-A10B-4021-9AEF-F1A7954C195E}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
+											<ObjectRef Name="Step Spaceship 2" ID="{419966FA-C0D6-42B8-B9FC-1F2EC8984286}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
 										</Reference>
 									</ReferenceList>
 								</Action>
@@ -61,6 +61,54 @@
 						</Event>
 					</ChildrenList>
 				</Folder>
+				<Event Name="Play_Robot_Steps" ID="{BA842FA1-D5FD-4028-B48E-315509EBF9FE}">
+					<ChildrenList>
+						<Action Name="" ID="{3CF62F4F-82EB-4E79-8CBC-BC57924960E2}" ShortID="207306889">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Robot Steps" ID="{48B38981-FA00-4E39-9501-C0A9686F4E9A}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_Jump" ID="{7DE90E12-5EA1-46CC-805E-351CD53D0DD3}">
+					<ChildrenList>
+						<Action Name="" ID="{897049A0-1FB0-4E40-ACDE-3658B4B37DDB}" ShortID="524362740">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Jump" ID="{A5A68486-ECF1-4EC7-86A7-44D7C730AC42}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_jumpscare_1" ID="{B91F81FE-A8F0-4A69-A9CA-11D78A9177EE}">
+					<ChildrenList>
+						<Action Name="" ID="{6E0A0F89-6BB4-4292-8470-648E5573BBDA}" ShortID="570710872">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="jumpscare 1" ID="{C486F11D-171C-4A28-8E8C-434D1A9770A6}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_pink_noise_1" ID="{B1EF733A-87D9-4B06-B742-034E40AC24DB}">
+					<PropertyList>
+						<Property Name="Color" Type="int16" Value="23"/>
+						<Property Name="OverrideColor" Type="bool" Value="True"/>
+					</PropertyList>
+					<ChildrenList>
+						<Action Name="" ID="{EF06C8C8-CCB8-4046-84EC-16D968913098}" ShortID="1047408273">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="pink noise 1" ID="{113D3380-0CA7-48E0-AE61-C616F5551269}" WorkUnitID="{391F5712-5924-478F-990E-957D4C6F6DF3}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

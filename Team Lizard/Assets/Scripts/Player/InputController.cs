@@ -255,8 +255,8 @@ public class InputController : MonoBehaviour
         m_grappleController.Tick(transform.position, Time.deltaTime);
         m_movementRequest.Grapple = m_grappleController.State;
 
-    // Ask player controller to apply the movement the player wants.
-    m_firstPersonController.ApplyMovement(m_movementRequest);
+        // Ask player controller to apply the movement the player wants.
+        m_firstPersonController.ApplyMovement(m_movementRequest);
     }
 
     /// <summary>
@@ -547,7 +547,6 @@ public class InputController : MonoBehaviour
     {
         m_sprintUsesToggle = useToggle;
         m_isSprintToggled = false;
-        PlayerPrefs.SetInt("SprintToggle", useToggle ? 1 : 0);
     }
 
     /// <summary>
@@ -603,8 +602,6 @@ public class InputController : MonoBehaviour
         m_slideUsesToggle = useToggle;
         m_isSlideToggled = false;
         m_currentSlideMultiplier = m_slideMultiplier;
-        PlayerPrefs.SetInt("SlideToggle", useToggle ? 1 : 0);
-
     }
 
     public void OnInteract(InputAction.CallbackContext value)

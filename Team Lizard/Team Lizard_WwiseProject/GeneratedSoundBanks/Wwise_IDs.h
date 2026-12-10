@@ -13,7 +13,12 @@ namespace AK
 {
     namespace EVENTS
     {
+        static const AkUniqueID PLAY_JUMP = 3689126666U;
+        static const AkUniqueID PLAY_JUMPSCARE_1 = 98494370U;
         static const AkUniqueID PLAY_LANDING = 2323405115U;
+        static const AkUniqueID PLAY_PINK_NOISE_1 = 1633205429U;
+        static const AkUniqueID PLAY_ROBOT_STEPS = 3366315710U;
+        static const AkUniqueID PLAY_SLIDE = 3715669161U;
         static const AkUniqueID PLAY_STEPS = 2600469463U;
         static const AkUniqueID PLAY_SYNTH_PRACTICE_1 = 3874450860U;
         static const AkUniqueID PLAY_SYNTH_PRACTICE_2 = 3874450863U;

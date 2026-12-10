@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 44.90546
+      value: -1.4158113
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5177004
+      value: 1.3800004
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -14.47911
+      value: -0.8665742
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -67,6 +67,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1805664075963060200}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8402311661070426507}
   m_SourcePrefab: {fileID: 100100000, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
 --- !u!1 &6454282271994303825 stripped
 GameObject:
@@ -90,7 +93,29 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 3, y: 3, z: 0.23248386}
   m_Center: {x: -1.5, y: 1.5, z: -0.05031061}
+--- !u!64 &8402311661070426507
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6454282271994303825}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3350110551997291451, guid: 845695208781044aba39f19f81bf1fc7, type: 3}
