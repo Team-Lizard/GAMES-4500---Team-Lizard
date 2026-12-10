@@ -239,9 +239,10 @@ public class FirstPersonController : MonoBehaviour
             m_snappedLastFrame = TrySnap();
         }
 
-        if (!wasGrounded && m_characterController.isGrounded) //Play Landing when the player hits the floor.
+        if (!wasGrounded && m_characterController.isGrounded) //Play Landing when the player hits the floor. 
+        {
             m_audioManager.PlayLanding();
-
+        }
         UpdateGroundNormal();
 
         HandleInteractions(request.IsInteracting);
@@ -331,7 +332,6 @@ public class FirstPersonController : MonoBehaviour
             {
                 m_audioManager.PlayPlayerFootstep();
                 m_stepTimer = 0;
-                Console.WriteLine(m_stepTimer);
             }
 
         }
@@ -397,11 +397,8 @@ public class FirstPersonController : MonoBehaviour
             m_audioManager.StopSlide();
         }
 
-
-            // If sliding or under a short roof, do not get up.
-            m_isCrouched = shouldCrouch;
-
-        
+        // If sliding or under a short roof, do not get up.
+        m_isCrouched = shouldCrouch;
 
         float targetHeight = m_isCrouched ? m_standHeight * m_slideHeight : m_standHeight;
         m_characterController.height = targetHeight;
